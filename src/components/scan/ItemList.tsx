@@ -14,16 +14,16 @@ interface ItemListProps {
  */
 export function ItemList({ items, onEditItem }: ItemListProps) {
   return (
-    <div className="rounded-item bg-card px-4 py-1.5 shadow-xs">
+    <div className="rounded-[24px] bg-card p-[6px_20px] shadow-xs">
       <div className="divide-y divide-track">
         {items.map((item, index) => (
           <div
             key={index}
-            className="flex items-center justify-between py-3"
+            className="flex items-center justify-between py-[14px]"
           >
-            {/* Left: Food name & grams */}
+            {/* Left: Food name (16px weight 500) & grams (12px muted) */}
             <div className="flex flex-col">
-              <span className="text-[15px] font-medium text-ink">
+              <span className="text-[16px] font-medium text-ink">
                 {item.name}
               </span>
               <span className="text-[12px] font-normal text-muted">
@@ -31,9 +31,9 @@ export function ItemList({ items, onEditItem }: ItemListProps) {
               </span>
             </div>
 
-            {/* Right: kcal & Edit Button */}
+            {/* Right: kcal (16px bold) & Edit Button */}
             <div className="flex items-center gap-3">
-              <span className="text-[15px] font-bold text-ink">
+              <span className="text-[16px] font-bold text-ink">
                 {item.kcal} kcal
               </span>
 
@@ -41,7 +41,7 @@ export function ItemList({ items, onEditItem }: ItemListProps) {
                 type="button"
                 onClick={() => onEditItem(index)}
                 aria-label={`Edit portion for ${item.name}`}
-                className="flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border border-ink bg-transparent px-[14px] text-[13px] font-normal text-ink transition-colors hover:bg-ink hover:text-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+                className="flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border border-ink bg-transparent px-4 text-[14px] font-normal text-ink transition-colors hover:bg-ink hover:text-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
               >
                 Edit
               </button>

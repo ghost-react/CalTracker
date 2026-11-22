@@ -26,10 +26,10 @@ export function MacroCards({
   const fatPercent = Math.min(Math.round((fat / goals.fat) * 100), 100);
 
   return (
-    <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+    <div className="grid grid-cols-3 gap-2.5 sm:gap-[12px]">
       {/* Protein Card */}
-      <div className="flex flex-col gap-1.5 rounded-macro bg-card p-3 shadow-xs sm:p-4">
-        <span className="text-[12px] font-normal text-muted sm:text-[13px]">Protein</span>
+      <div className="flex flex-col gap-1.5 rounded-[20px] bg-card p-3 shadow-xs sm:p-4">
+        <span className="text-[12px] font-normal text-muted">Protein</span>
         <div className="flex items-baseline gap-0.5">
           <span className="text-[20px] font-bold text-ink sm:text-[24px]">{Math.round(protein)}</span>
           <span className="text-[12px] text-muted sm:text-[13px]">g</span>
@@ -43,8 +43,8 @@ export function MacroCards({
       </div>
 
       {/* Carbs Card */}
-      <div className="flex flex-col gap-1.5 rounded-macro bg-card p-3 shadow-xs sm:p-4">
-        <span className="text-[12px] font-normal text-muted sm:text-[13px]">Carbs</span>
+      <div className="flex flex-col gap-1.5 rounded-[20px] bg-card p-3 shadow-xs sm:p-4">
+        <span className="text-[12px] font-normal text-muted">Carbs</span>
         <div className="flex items-baseline gap-0.5">
           <span className="text-[20px] font-bold text-ink sm:text-[24px]">{Math.round(carbs)}</span>
           <span className="text-[12px] text-muted sm:text-[13px]">g</span>
@@ -58,8 +58,8 @@ export function MacroCards({
       </div>
 
       {/* Fat Card */}
-      <div className="flex flex-col gap-1.5 rounded-macro bg-card p-3 shadow-xs sm:p-4">
-        <span className="text-[12px] font-normal text-muted sm:text-[13px]">Fat</span>
+      <div className="flex flex-col gap-1.5 rounded-[20px] bg-card p-3 shadow-xs sm:p-4">
+        <span className="text-[12px] font-normal text-muted">Fat</span>
         <div className="flex items-baseline gap-0.5">
           <span className="text-[20px] font-bold text-ink sm:text-[24px]">{Math.round(fat)}</span>
           <span className="text-[12px] text-muted sm:text-[13px]">g</span>

@@ -28,8 +28,20 @@ export default function SignUpPage() {
 
   return (
     <AppShell mealType="Auth">
-      <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-6">
-        <div className="rounded-glass bg-card p-6 sm:p-8 shadow-sm border border-track">
+      <div className="relative mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center py-6">
+        {/* Decorative glass blobs behind card on desktop */}
+        <div
+          className="pointer-events-none absolute -left-10 -top-10 hidden h-[180px] w-[180px] rounded-full bg-accent blur-[30px] lg:block"
+          style={{ opacity: "var(--blob-opacity)" }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-10 -right-8 hidden h-[160px] w-[160px] rounded-full bg-amber blur-[30px] lg:block"
+          style={{ opacity: "var(--blob-opacity)" }}
+          aria-hidden="true"
+        />
+
+        <div className="relative rounded-glass bg-card p-6 sm:p-8 shadow-sm border border-track">
           <h1 className="text-[22px] font-bold text-ink">Create account</h1>
           <p className="mt-1 text-[13px] text-muted">Start tracking calories and macros in seconds</p>
 

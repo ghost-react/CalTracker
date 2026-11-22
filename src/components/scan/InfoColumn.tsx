@@ -31,28 +31,30 @@ export function InfoColumn({
         </span>
       </div>
 
-      {/* Food Name (wraps gracefully without overflow) */}
-      <h1 className="text-[20px] font-bold leading-[1.15] tracking-tight text-ink break-words sm:text-[22px] lg:text-[26px]">
+      {/* Food Name (22px bold, line-height 1.15, wraps gracefully) */}
+      <h1 className="text-[20px] font-bold leading-[1.15] tracking-tight text-ink break-words lg:text-[22px]">
         {foodName}
       </h1>
 
-      {/* Calories (Fluid size for hero number) */}
+      {/* Calories: 44px bold with a 15px muted "kcal" */}
       <div className="flex items-baseline gap-1.5">
-        <span className="text-[34px] font-bold leading-none text-ink sm:text-[40px] lg:text-[46px]">
+        <span className="text-[34px] font-bold leading-none text-ink lg:text-[44px]">
           {totalKcal}
         </span>
-        <span className="text-[14px] font-medium text-muted sm:text-[16px]">
+        <span className="text-[14px] font-medium text-muted lg:text-[15px]">
           kcal
         </span>
       </div>
 
-      {/* Portion Line */}
-      <div className="flex items-center gap-1.5 text-[13px] font-normal text-muted sm:text-[14px]">
+      {/* Sub line: "330 g · 2 items · estimate" (13px muted) */}
+      <div className="flex items-center gap-1.5 text-[13px] font-normal text-muted">
         <span>{totalGrams} g</span>
         <span>·</span>
         <span>
           {itemCount} {itemCount === 1 ? "item" : "items"}
         </span>
+        <span>·</span>
+        <span>estimate</span>
       </div>
     </div>
   );

@@ -16,7 +16,7 @@ interface StickerPhotoProps {
 export function StickerPhoto({ src, alt, isCutout = true }: StickerPhotoProps) {
   return (
     <div
-      className="relative h-[150px] w-[150px] flex-none select-none transition-all duration-300 sm:h-[190px] sm:w-[190px] lg:h-[220px] lg:w-[220px] xl:h-[240px] xl:w-[240px]"
+      className="relative h-[150px] w-[150px] flex-none select-none transition-all duration-300 sm:h-[190px] sm:w-[190px] lg:h-[190px] lg:w-[190px]"
       style={{
         transform: "rotate(-6deg)",
         filter: "drop-shadow(0 6px 8px rgba(0,0,0,0.22))",

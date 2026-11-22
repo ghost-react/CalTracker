@@ -33,6 +33,22 @@ export default function ScanPage() {
   const [editingItemIndex, setEditingItemIndex] = useState<number | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [dailyTotals, setDailyTotals] = useState({ kcal: 0 });
+  const [goals, setGoals] = useState({ kcal: 2000 });
+
+  // Load today's existing totals and goals for "After this meal" projection
+  useEffect(() => {
+    const today = new Date().toISOString().split("T")[0];
+    Promise.all([
+      fetch(`/api/entries?date=${today}`).then((r) => (r.ok ? r.json() : null)),
+      fetch("/api/profile").then((r) => (r.ok ? r.json() : null)),
+    ])
+      .then(([entriesData, profileData]) => {
+        if (entriesData?.totals) setDailyTotals(entriesData.totals);
+        if (profileData?.goals) setGoals(profileData.goals);
+      })
+      .catch(console.error);
+  }, []);
 
   // Desktop drag-and-drop state
   const [isDragging, setIsDragging] = useState(false);
@@ -277,7 +293,10 @@ export default function ScanPage() {
   };
 
   return (
-    <AppShell mealType="Lunch">
+    <AppShell
+      mealType="Lunch"
+      title={step === "result" ? "Scan result" : "Scan"}
+    >
       {/* Hidden file input */}
       <input
         ref={fileInputRef}
@@ -459,11 +478,11 @@ export default function ScanPage() {
             </div>
           )}
 
-          {/* Responsive Layout: Single column on phone/tablet; 2-Column Grid on Desktop */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* Left Column (Desktop: sticky 5/12) */}
-            <div className="lg:col-span-5 lg:sticky lg:top-6 lg:self-start">
-              {/* Frosted Glass Panel: Cutout Sticker pinned strictly on the LEFT, Info on the RIGHT */}
+          {/* Responsive Layout: Single column on phone/tablet; 2-Column Grid (5fr / 7fr, 24px gap) on Desktop */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-6 lg:items-start">
+            {/* Left Column (5/12, 16px gap, sticky while right column scrolls) */}
+            <div className="flex flex-col gap-4 lg:col-span-5 lg:sticky lg:top-8 lg:self-start">
+              {/* Frosted Glass Panel: Cutout Sticker (190px, rotated -6deg) strictly on the LEFT, Info on the RIGHT */}
               <GlassPanel>
                 <StickerPhoto
                   src={scanResult.stickerUrl || previewUrl || ""}
@@ -482,11 +501,36 @@ export default function ScanPage() {
                   itemCount={scanResult.items.length}
                 />
               </GlassPanel>
+
+              {/* "After this meal" card below the panel: card background, 24px radius, 16px padding, 8px gap */}
+              <div className="rounded-[24px] bg-card p-4 shadow-xs border border-track/60 flex flex-col gap-2">
+                <span className="text-[13px] font-normal text-muted">After this meal</span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-[20px] font-bold text-ink">
+                    {(dailyTotals.kcal + scanResult.totalKcal).toLocaleString()}
+                  </span>
+                  <span className="text-[14px] font-medium text-muted">
+                    / {goals.kcal.toLocaleString()} kcal
+                  </span>
+                </div>
+                {/* 6px progress bar (track background, ink fill) */}
+                <div className="h-[6px] w-full rounded-full bg-track overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-ink transition-all duration-300"
+                    style={{
+                      width: `${Math.min(
+                        Math.round(((dailyTotals.kcal + scanResult.totalKcal) / (goals.kcal || 2000)) * 100),
+                        100
+                      )}%`,
+                    }}
+                  />
+                </div>
+              </div>
             </div>
 
-            {/* Right Column (Desktop: 7/12) */}
-            <div className="flex flex-col gap-5 lg:col-span-7">
-              {/* Macro Cards in a Row of 3 */}
+            {/* Right Column (7/12, 16px gap) */}
+            <div className="flex flex-col gap-4 lg:col-span-7">
+              {/* Three Macro Cards in a row (12px gap) */}
               <MacroCards
                 protein={scanResult.macros.protein}
                 carbs={scanResult.macros.carbs}
@@ -494,18 +538,18 @@ export default function ScanPage() {
                 goals={scanResult.goals}
               />
 
-              {/* Item List with Edit Buttons */}
+              {/* Item List Card: 24px radius, padding 6px 20px, 14px py */}
               <ItemList
                 items={scanResult.items}
                 onEditItem={(index) => setEditingItemIndex(index)}
               />
 
-              {/* Action Buttons */}
-              <div className="flex flex-col gap-2 pt-1">
+              {/* Actions row: primary "Save to {meal}" button (min-h 54px, min-w 260px, 16px bold) and underlined text link */}
+              <div className="flex flex-col sm:flex-row items-center gap-5 pt-1">
                 <button
                   type="button"
                   onClick={handleSaveToLunch}
-                  className="flex min-h-[52px] w-full items-center justify-center gap-1.5 rounded-full bg-btn-bg text-[16px] font-bold text-btn-fg shadow-sm transition-opacity hover:opacity-90 active:scale-98"
+                  className="flex min-h-[54px] min-w-[260px] items-center justify-center gap-2 rounded-full bg-btn-bg px-6 text-[16px] font-bold text-btn-fg shadow-sm transition-opacity hover:opacity-90 active:scale-98"
                 >
                   {saveSuccess ? (
                     <>
@@ -518,14 +562,14 @@ export default function ScanPage() {
 
                 <Link
                   href="/manual-entry"
-                  className="flex min-h-[44px] w-full items-center justify-center text-[14px] font-normal text-ink underline hover:opacity-80"
+                  className="flex min-h-[44px] items-center text-[14px] font-normal text-ink underline hover:opacity-80 transition-opacity"
                 >
                   Not right? Enter manually
                 </Link>
               </div>
 
               {/* Disclaimer */}
-              <p className="text-center text-[11px] text-muted">
+              <p className="text-center text-[11px] text-muted sm:text-left pt-1">
                 {scanResult.disclaimer}
               </p>
             </div>

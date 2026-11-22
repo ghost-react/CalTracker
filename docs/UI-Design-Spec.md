@@ -24,45 +24,65 @@ This document describes how to rebuild the CalTracker scan-result screen exactly
 
 ### 3.1 Breakpoints
 
-CalTracker uses a mobile-first responsive architecture supporting phone, tablet, and desktop viewports:
+CalTracker implements a mobile-first responsive architecture supporting phone, tablet, and desktop form factors:
 
-| Breakpoint | Viewport Range | Navigation Pattern | Layout Architecture |
-| --- | --- | --- | --- |
-| **Phone** (default) | `< 640px` | Bottom navigation bar (56px + safe-area) with raised lime center Scan button | Single fluid column, max 100vw, safe-area padding |
-| **Tablet** (`sm` & `md`) | `640px – 1023px` | 72px left icon rail (`TabletRail`) with brand dot, circular scan button, nav links | Single fluid column centered with `pl-[72px]`, sticker up to 200px |
-| **Desktop** (`lg`) | `1024px – 1279px` | 240px left sidebar (`Sidebar`) with logo, prominent lime Scan button, links, theme switch | 2-column result screen & 2-pane diary layout, `pl-[240px]` |
-| **Wide Desktop** (`xl`) | `1280px+` | 240px left sidebar (`Sidebar`) | Centered main content area capped at **1200px** with auto margins |
+| Breakpoint | Viewport Range | Navigation Strategy | Layout Architecture |
+| :--- | :--- | :--- | :--- |
+| **Phone** (default) | `< 640px` | Bottom Navigation (`BottomNav`) with raised lime center Scan button | Single fluid column, safe-area insets (`env(safe-area-inset-*)`) |
+| **Tablet** (`sm` & `md`) | `640px – 1023px` | 72px Left Icon Rail (`TabletRail`) | Single fluid column centered with `pl-[72px]`, sticker up to 200px |
+| **Desktop** (`lg`) | `1024px – 1279px` | 240px Fixed Left Sidebar (`Sidebar`) | 2-column scan result (5fr / 7fr) and 2-pane diary layout, `pl-[240px]` |
+| **Wide Desktop** (`xl`) | `1280px+` | 240px Fixed Left Sidebar (`Sidebar`) | Centered main content area capped at **1200px** with auto margins |
 
-### 3.2 Spacing & Geometry Rules
+### 3.2 Desktop Sidebar Specifications (1024px and up)
 
-| Property | Phone (< 640px) | Tablet (640 – 1023px) | Desktop (1024px+) |
-| --- | --- | --- | --- |
-| Page container | `min-h-[100dvh] w-full px-4 pt-3 pb-24` | `min-h-[100dvh] pl-[72px] px-6 py-6` | `min-h-[100dvh] pl-[240px] px-8 py-8` |
-| Max content width | `100%` | `720px` centered | `1200px` centered |
-| Glass panel sticker position | Strictly **left** of info column | Strictly **left** of info column | Strictly **left** of info column |
-| Sticker photo size | `150 × 150 px` | `190 × 190 px` | `220 × 220 px` (up to 240px) |
-| Scan result layout | Single column stack | Single column stack | 2-column grid (`5/12` left sticky panel, `7/12` right controls) |
-| Diary layout | Single column stack | Single column stack | 2-pane grid (`4-5/12` sticky summary, `7-8/12` meal groups) |
-| Overlays / sheets | Bottom sheet drawer | Centered dialog (`max-w-[500px]`) | Centered dialog (`max-w-[540px]`) |
-| Touch targets | Min 44 × 44 px | Min 44 × 44 px | Min 44 × 44 px |
+- **Container:** 240px wide, full height (`fixed left-0 top-0 bottom-0`), background = `card` token (`bg-card`), padding `28px 20px`, `8px` gap, border-r in `track` token.
+- **Logo row:** Lime dot (14px, 2px fixed-dark border) + "CalTracker" (22px bold), 20px margin below.
+- **"Scan meal" button:** Lime accent (`bg-accent`), 2px fixed-dark border (`border-2 border-fixed-dark`), fully round pill, min height 48px, 15px bold fixed-dark text, camera icon (20px, 2px stroke) before label.
+- **Nav items (Diary, Insights, Settings):** Transparent, muted text, 15px weight 500, min height 44px, horizontal padding 16px (`px-4`), left aligned; 8px extra space above first. Active state: track highlight pill (`bg-track/70`) plus ink text.
+- **Spacer:** Flexible vertical spacer pushing controls to bottom.
+- **Dark mode row:** Label "Dark mode" (14px, muted) and accessible switch (44 × 26 px track, 1.5px ink border, lime fill when on, 19px dark knob).
+- **Bottom Account row:** Top border in `track` color, 36px lime circle with user's initial and label "Account" (14px, weight 500) that toggles the account management popover (Settings, Export data, Privacy policy, Delete account).
 
-### 3.3 Navigation Adaptations
+### 3.3 Desktop Result Screen Specifications (1024px and up)
 
-1. **Phone (< 640px):**
-   - Header shows CalTracker logo, date pill, and theme switch.
-   - Fixed bottom navigation bar with raised lime circular Scan button.
-2. **Tablet (640px – 1023px):**
-   - Bottom nav is completely hidden (`sm:hidden`).
-   - Left 72px vertical icon rail provides comfortable thumb access without straining two-handed tablet grips.
-3. **Desktop (1024px+):**
-   - Bottom nav is completely hidden.
-   - Left 240px fixed sidebar contains branding, quick-action scan button, full navigation labels, live theme toggle, and account/legal links.
-   - Content area top bar displays page context and date.
+- **Main area:** Padding 32px 40px (`lg:px-10 lg:py-8`), 24px gap (`gap-6`).
+- **Top row:** Page title "Scan result" (28px bold) on left, date/meal pill on right (card background, muted 13px, fully round, 8px 14px padding).
+- **Two-column grid:** 5fr / 7fr (`lg:grid-cols-12`, left col-span-5, right col-span-7), 24px gap, `align-items: start`.
 
-### 3.4 Upload Experience across Form Factors
+#### Left Column (5/12, 16px gap, sticky while right column scrolls):
+1. **Glass panel:** 28px radius, clipped (`overflow: hidden`):
+   - Lime blob: 170px (`left: -30px`, `top: -34px`, `blur: 26px`).
+   - Amber blob: 150px (`right: -24px`, `bottom: -34px`, `blur: 28px`).
+   - Translucent glass layer with existing glass tokens and plain CSS fallback.
+   - Content padding: 24px 20px, 16px gap.
+2. **Sticker photo:** Pinned strictly on the **LEFT** of the info column at every breakpoint. Size: 190px, tilted `rotate(-6deg)`, white die-cut outline, drop shadow (`drop-shadow(0 6px 8px rgba(0,0,0,0.22))`).
+3. **Info column (beside sticker):**
+   - Confidence chip: `bg-accent text-fixed-dark` (11px bold, 2.5px 10px padding).
+   - Food name: 22px bold, line-height 1.15, text wraps with word-break (no overflow).
+   - Calories: 44px bold hero number with a 15px muted "kcal" label.
+   - Subline: `{grams} g · {itemCount} items · estimate` (13px muted).
+4. **"After this meal" card (below glass panel):**
+   - Card background (`bg-card`), 24px radius, 16px padding, 8px gap.
+   - Label: "After this meal" (13px muted).
+   - Values: `{dailyTotals + mealKcal} / {goalKcal} kcal` (20px bold, goal part 14px muted).
+   - Progress bar: 6px tall, full pill, `track` background, `ink` fill. Uses real daily totals and goals.
 
-- **Phone & Tablet:** Native file input (`accept="image/*" capture="environment"`), camera roll, and direct camera trigger.
-- **Desktop:** Multi-modal dropzone supporting drag-and-drop file upload, file explorer button, clipboard paste listener (`Ctrl+V` / `Cmd+V`), and live webcam capture via `navigator.mediaDevices.getUserMedia`.
+#### Right Column (7/12, 16px gap):
+1. **Three Macro Cards in a row (12px gap):** Card background, 20px radius, 16px padding, label 12px muted, value 24px bold, 6px progress bar (Protein = `ink`, Carbs = `accent` with 1px fixed-dark border, Fat = `amber`).
+2. **Item List Card:** 24px radius, padding 6px 20px; rows with 14px vertical padding, food name 16px weight 500 over grams 12px muted, kcal 16px bold, and Edit button (min height 44px, 16px horizontal padding, 14px text, 1px ink border). 1px track dividers between rows.
+3. **Actions row (20px gap):**
+   - Primary "Save to {meal}" button: min height 54px, min width 260px, 16px bold, full pill.
+   - Text link: "Not right? Enter manually" (14px, min height 44px, underlined).
+4. **Disclaimer:** Centered (left-aligned on desktop), 11px muted.
+
+### 3.4 Tablet & Other Screen Specifications
+
+- **Tablet (640px – 1023px):** 72px left icon rail (`TabletRail`) chosen for 2-handed ergonomics. Single fluid column, sticker ~190–200px, macro cards in 1 row.
+- **Diary on Desktop:** Two panes: Left (~360px sticky): date navigation, calorie summary, macro progress. Right: meal groups with entries. Entry details open in a right-hand side panel (`max-w-[420px]`, focus trap, Escape to close).
+- **Overlays (Portion Editor, Custom Food Form):** Slide-up bottom sheet on phone; centered modal dialog (480–500px, 28px radius) on tablet and desktop with focus trap, Escape key dismissal, and backdrop click dismissal.
+- **Onboarding & Auth:** Centered card (max 480px) over decorative glass blob background on desktop; single-question steps preserved.
+- **Desktop Upload:** Multi-modal dropzone supporting drag-and-drop file upload, file explorer button, clipboard paste listener (`Ctrl+V` / `Cmd+V`), and live webcam capture via `navigator.mediaDevices.getUserMedia`.
+- **Reflow & Zoom:** Resilient down to 320px viewport width and supports 200% browser zoom with zero horizontal scrolling.
 
 ## 4. Design Tokens
 

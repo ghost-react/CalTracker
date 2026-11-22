@@ -73,7 +73,19 @@ export default function OnboardingPage() {
 
   return (
     <AppShell mealType="Welcome">
-      <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col justify-between py-2">
+      <div className="relative mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-between py-2">
+        {/* Decorative glass blobs behind card on desktop */}
+        <div
+          className="pointer-events-none absolute -left-12 -top-8 hidden h-[190px] w-[190px] rounded-full bg-accent blur-[32px] lg:block"
+          style={{ opacity: "var(--blob-opacity)" }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-8 -right-8 hidden h-[170px] w-[170px] rounded-full bg-amber blur-[32px] lg:block"
+          style={{ opacity: "var(--blob-opacity)" }}
+          aria-hidden="true"
+        />
+
         {/* Progress Dots */}
         <div className="flex items-center justify-between pb-4">
           <div className="flex gap-1.5">
