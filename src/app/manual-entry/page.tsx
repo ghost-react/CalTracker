@@ -8,6 +8,7 @@ import { FoodItem } from "@/lib/nutrition/types";
 import { PortionEditorSheet } from "@/components/scan/PortionEditorSheet";
 import { MatchedFoodItem } from "@/lib/ai/types";
 import { MealType, getDefaultMealType } from "@/lib/entries/types";
+import { FoodImageTile } from "@/components/food/FoodImageTile";
 
 export default function ManualEntryPage() {
   const router = useRouter();
@@ -286,13 +287,16 @@ export default function ManualEntryPage() {
             {results.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between py-3 px-1 transition-colors hover:bg-bg/40 rounded-lg"
+                className="flex items-center justify-between py-2.5 px-1 transition-colors hover:bg-bg/40 rounded-lg gap-3"
               >
-                <div className="flex flex-col flex-1 pr-2">
+                {/* 44px thumbnail tile */}
+                <FoodImageTile foodName={item.name} size="small" />
+
+                <div className="flex flex-col flex-1 pr-2 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-[15px] font-medium text-ink">{item.name}</span>
+                    <span className="text-[15px] font-medium text-ink truncate">{item.name}</span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0 ${
                         item.source === "user"
                           ? "bg-accent text-fixed-dark"
                           : "bg-bg text-muted"
@@ -310,7 +314,7 @@ export default function ManualEntryPage() {
                   type="button"
                   onClick={() => handleSelectFood(item)}
                   aria-label={`Select ${item.name}`}
-                  className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full bg-btn-bg text-btn-fg shadow-xs transition-transform active:scale-95"
+                  className="flex h-[44px] w-[44px] flex-none items-center justify-center rounded-full bg-btn-bg text-btn-fg shadow-xs transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   <Plus className="h-4 w-4" />
                 </button>

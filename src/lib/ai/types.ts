@@ -59,4 +59,6 @@ export interface ScanResponseData {
   stickerUrl?: string;
   notes?: string;
   disclaimer: string;
+  isTypedEntry?: boolean;
+  illustrationUrl?: string;
 }

@@ -4,11 +4,12 @@ interface InfoColumnProps {
   totalKcal: number;
   totalGrams: number;
   itemCount: number;
+  isTypedEntry?: boolean;
 }
 
 /**
  * Responsive Info Column beside the Sticker (UI Design Spec 5.5):
- * - Confidence chip
+ * - Confidence chip or "From your search" badge
  * - Food name: 20px on phone, scaling up to 24px bold on desktop
  * - Calories number: 34px bold on phone, fluid scaling to 44px on desktop
  * - Portion summary line
@@ -19,15 +20,16 @@ export function InfoColumn({
   totalKcal,
   totalGrams,
   itemCount,
+  isTypedEntry = false,
 }: InfoColumnProps) {
   const confidencePercent = Math.round(confidence * 100);
 
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:gap-2">
-      {/* Confidence Chip */}
+      {/* Source / Confidence Chip */}
       <div className="flex">
         <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-fixed-dark shadow-xs sm:text-[12px]">
-          Identified · {confidencePercent}%
+          {isTypedEntry ? "From your search" : `Identified · ${confidencePercent}%`}
         </span>
       </div>
 

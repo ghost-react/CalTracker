@@ -3,9 +3,10 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
-import { ChevronLeft, ChevronRight, Plus, Camera, Trash2, Edit2, Utensils, X, Eye } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Camera, Trash2, Edit2, X, Eye } from "lucide-react";
 import { MacroCards } from "@/components/scan/MacroCards";
 import { PortionEditorSheet } from "@/components/scan/PortionEditorSheet";
+import { FoodImageTile } from "@/components/food/FoodImageTile";
 import { LoggedMealEntry, MealType } from "@/lib/entries/types";
 import { MatchedFoodItem } from "@/lib/ai/types";
 import { format, addDays, subDays, isToday } from "date-fns";
@@ -277,17 +278,20 @@ export default function DiaryPage() {
                       >
                         <div className="flex items-start justify-between">
                           <div className="flex items-center gap-3">
-                            {/* Sticker or Icon */}
-                            <div className="flex h-10 w-10 sm:h-12 sm:w-12 flex-none items-center justify-center rounded-xl bg-bg border border-track overflow-hidden">
+                            {/* Sticker, Illustration Thumbnail or Icon */}
+                            <div className="flex h-11 w-11 sm:h-12 sm:w-12 flex-none items-center justify-center rounded-xl overflow-hidden">
                               {entry.stickerPath ? (
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
                                   src={entry.stickerPath}
                                   alt="Meal thumbnail"
-                                  className="h-full w-full object-cover"
+                                  className="h-full w-full object-cover rounded-xl border border-track"
                                 />
                               ) : (
-                                <Utensils className="h-5 w-5 text-muted" />
+                                <FoodImageTile
+                                  foodName={entry.items[0]?.name || "Meal"}
+                                  size="small"
+                                />
                               )}
                             </div>
 
@@ -451,14 +455,24 @@ export default function DiaryPage() {
                 </button>
               </div>
 
-              {/* Photo / Sticker */}
-              {selectedDetailEntry.stickerPath && (
+              {/* Photo / Sticker / Illustration */}
+              {selectedDetailEntry.stickerPath ? (
                 <div className="flex h-[180px] w-full items-center justify-center rounded-2xl bg-bg border border-track p-2 overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={selectedDetailEntry.stickerPath}
                     alt="Meal sticker"
                     className="h-full w-full object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="flex w-full items-center justify-center py-2">
+                  <FoodImageTile
+                    foodName={selectedDetailEntry.items[0]?.name || "Meal"}
+                    showActions={true}
+                    onUseOwnPhoto={() => {
+                      window.location.href = "/scan";
+                    }}
                   />
                 </div>
               )}

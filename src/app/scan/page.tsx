@@ -15,6 +15,7 @@ import {
 import { GlassPanel } from "@/components/scan/GlassPanel";
 import { StickerPhoto } from "@/components/scan/StickerPhoto";
 import { InfoColumn } from "@/components/scan/InfoColumn";
+import { FoodImageTile } from "@/components/food/FoodImageTile";
 import { MacroCards } from "@/components/scan/MacroCards";
 import { ItemList } from "@/components/scan/ItemList";
 import { PortionEditorSheet } from "@/components/scan/PortionEditorSheet";
@@ -48,6 +49,51 @@ export default function ScanPage() {
         if (profileData?.goals) setGoals(profileData.goals);
       })
       .catch(console.error);
+
+    // Support typed entry result view when navigated with ?typed=true
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("typed") === "true") {
+        const foodName = params.get("food") || "Masala Dosa";
+        setScanResult({
+          is_food: true,
+          confidenceTier: "high",
+          primaryName: foodName,
+          totalKcal: 387,
+          totalGrams: 220,
+          macros: {
+            protein: 8,
+            carbs: 58,
+            fat: 14,
+          },
+          goals: {
+            kcal: 2000,
+            protein: 140,
+            carbs: 200,
+            fat: 65,
+          },
+          items: [
+            {
+              id: "typed-item-1",
+              name: foodName,
+              detectedName: foodName,
+              confidence: 1.0,
+              alternatives: [],
+              grams: 220,
+              kcal: 387,
+              protein: 8,
+              carbs: 58,
+              fat: 14,
+              source: "curated",
+              atwaterValid: true,
+            },
+          ],
+          disclaimer: "Nutrition values are estimates and not medical advice.",
+          isTypedEntry: true,
+        });
+        setStep("result");
+      }
+    }
   }, []);
 
   // Desktop drag-and-drop state
@@ -484,11 +530,25 @@ export default function ScanPage() {
             <div className="flex flex-col gap-4 lg:col-span-5 lg:sticky lg:top-8 lg:self-start">
               {/* Frosted Glass Panel: Cutout Sticker (190px, rotated -6deg) strictly on the LEFT, Info on the RIGHT */}
               <GlassPanel>
-                <StickerPhoto
-                  src={scanResult.stickerUrl || previewUrl || ""}
-                  alt={`Cutout sticker of ${scanResult.primaryName}`}
-                  isCutout={true}
-                />
+                {scanResult.isTypedEntry ? (
+                  <FoodImageTile
+                    foodName={scanResult.primaryName}
+                    initialImageUrl={scanResult.stickerUrl || scanResult.illustrationUrl}
+                    showActions={true}
+                    onUseOwnPhoto={() => fileInputRef.current?.click()}
+                    onRemoveImage={() =>
+                      setScanResult((prev) =>
+                        prev ? { ...prev, stickerUrl: "", illustrationUrl: "" } : null
+                      )
+                    }
+                  />
+                ) : (
+                  <StickerPhoto
+                    src={scanResult.stickerUrl || previewUrl || ""}
+                    alt={`Cutout sticker of ${scanResult.primaryName}`}
+                    isCutout={true}
+                  />
+                )}
 
                 <InfoColumn
                   confidence={
@@ -499,6 +559,7 @@ export default function ScanPage() {
                   totalKcal={scanResult.totalKcal}
                   totalGrams={scanResult.totalGrams}
                   itemCount={scanResult.items.length}
+                  isTypedEntry={scanResult.isTypedEntry}
                 />
               </GlassPanel>
 
