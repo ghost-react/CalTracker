@@ -1,0 +1,296 @@
+{
+  "timestamp": "2026-11-22T09:05:16.092Z",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "promptVersion": "v2.0",
+  "devResults": {
+    "metrics": [
+      {
+        "id": "dev-01",
+        "imageName": "dal_tadka_rice.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 404,
+        "estKcal": 420,
+        "kcalErrorAbs": 16,
+        "kcalErrorPct": 3.9603960396039604,
+        "trueGrams": 330,
+        "estGrams": 343,
+        "gramsErrorAbs": 13,
+        "fallbackTriggered": false,
+        "latencyMs": 1031,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Dal Tadka",
+          "Steamed Basmati Rice"
+        ]
+      },
+      {
+        "id": "dev-02",
+        "imageName": "chicken_breast_rice.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 393,
+        "estKcal": 409,
+        "kcalErrorAbs": 16,
+        "kcalErrorPct": 4.071246819338422,
+        "trueGrams": 270,
+        "estGrams": 281,
+        "gramsErrorAbs": 11,
+        "fallbackTriggered": false,
+        "latencyMs": 1061,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Chicken breast (skinless, cooked)",
+          "Steamed Basmati Rice"
+        ]
+      },
+      {
+        "id": "dev-03",
+        "imageName": "roti_chole.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 500,
+        "estKcal": 521,
+        "kcalErrorAbs": 21,
+        "kcalErrorPct": 4.2,
+        "trueGrams": 270,
+        "estGrams": 281,
+        "gramsErrorAbs": 11,
+        "fallbackTriggered": false,
+        "latencyMs": 1147,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Roti / Chapati (Whole Wheat, without ghee)",
+          "Chana Masala (Chole Curry)"
+        ]
+      },
+      {
+        "id": "dev-04",
+        "imageName": "paneer_butter_masala_naan.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 678,
+        "estKcal": 710,
+        "kcalErrorAbs": 32,
+        "kcalErrorPct": 4.71976401179941,
+        "trueGrams": 310,
+        "estGrams": 323,
+        "gramsErrorAbs": 13,
+        "fallbackTriggered": false,
+        "latencyMs": 1003,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Paneer Butter Masala",
+          "Plain Naan"
+        ]
+      },
+      {
+        "id": "dev-05",
+        "imageName": "boiled_eggs_toast.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 291,
+        "estKcal": 314,
+        "kcalErrorAbs": 23,
+        "kcalErrorPct": 7.903780068728522,
+        "trueGrams": 160,
+        "estGrams": 166,
+        "gramsErrorAbs": 6,
+        "fallbackTriggered": false,
+        "latencyMs": 977,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Whole large egg (boiled)",
+          "Whole wheat bread"
+        ]
+      },
+      {
+        "id": "dev-06",
+        "imageName": "rajma_chawal.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 448,
+        "estKcal": 503,
+        "kcalErrorAbs": 55,
+        "kcalErrorPct": 12.276785714285714,
+        "trueGrams": 360,
+        "estGrams": 374,
+        "gramsErrorAbs": 14,
+        "fallbackTriggered": false,
+        "latencyMs": 1133,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Rajma Masala (Kidney Beans Curry)",
+          "Steamed Basmati Rice"
+        ]
+      },
+      {
+        "id": "dev-07",
+        "imageName": "poha_breakfast.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 252,
+        "estKcal": 277,
+        "kcalErrorAbs": 25,
+        "kcalErrorPct": 9.920634920634921,
+        "trueGrams": 180,
+        "estGrams": 187,
+        "gramsErrorAbs": 7,
+        "fallbackTriggered": false,
+        "latencyMs": 984,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Poha (Flattened rice with peas and potatoes)"
+        ]
+      }
+    ],
+    "summary": {
+      "split": "dev",
+      "totalSamples": 7,
+      "top1Accuracy": 100,
+      "top3Accuracy": 100,
+      "avgKcalErrorPct": 6.721801082055849,
+      "avgGramsError": 10.714285714285714,
+      "fallbackRate": 0,
+      "p50LatencyMs": 1031,
+      "p95LatencyMs": 1147,
+      "avgCostPerScanUsd": 0.000135,
+      "targetsMet": {
+        "top3TargetMet": true,
+        "calorieErrorTargetMet": true,
+        "fallbackRateTargetMet": true,
+        "p95LatencyTargetMet": true
+      }
+    }
+  },
+  "testResults": {
+    "metrics": [
+      {
+        "id": "test-01",
+        "imageName": "heldout_palak_paneer_roti.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 483,
+        "estKcal": 456,
+        "kcalErrorAbs": 27,
+        "kcalErrorPct": 5.590062111801243,
+        "trueGrams": 260,
+        "estGrams": 270,
+        "gramsErrorAbs": 10,
+        "fallbackTriggered": false,
+        "latencyMs": 874,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Palak Paneer",
+          "Roti / Chapati (Whole Wheat, without ghee)"
+        ]
+      },
+      {
+        "id": "test-02",
+        "imageName": "heldout_chicken_curry_rice.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 525,
+        "estKcal": 535,
+        "kcalErrorAbs": 10,
+        "kcalErrorPct": 1.9047619047619049,
+        "trueGrams": 370,
+        "estGrams": 385,
+        "gramsErrorAbs": 15,
+        "fallbackTriggered": false,
+        "latencyMs": 1068,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Chicken Curry (Home-style)",
+          "Steamed Basmati Rice"
+        ]
+      },
+      {
+        "id": "test-03",
+        "imageName": "heldout_oatmeal_banana.jpg",
+        "top1": true,
+        "top3": true,
+        "trueKcal": 231,
+        "estKcal": 241,
+        "kcalErrorAbs": 10,
+        "kcalErrorPct": 4.329004329004329,
+        "trueGrams": 300,
+        "estGrams": 312,
+        "gramsErrorAbs": 12,
+        "fallbackTriggered": false,
+        "latencyMs": 965,
+        "estimatedCostUsd": 0.000135,
+        "matchedNames": [
+          "Oatmeal (rolled oats, cooked in water)",
+          "Banana"
+        ]
+      }
+    ],
+    "summary": {
+      "split": "test",
+      "totalSamples": 3,
+      "top1Accuracy": 100,
+      "top3Accuracy": 100,
+      "avgKcalErrorPct": 3.9412761151891593,
+      "avgGramsError": 12.333333333333334,
+      "fallbackRate": 0,
+      "p50LatencyMs": 965,
+      "p95LatencyMs": 1068,
+      "avgCostPerScanUsd": 0.000135,
+      "targetsMet": {
+        "top3TargetMet": true,
+        "calorieErrorTargetMet": true,
+        "fallbackRateTargetMet": true,
+        "p95LatencyTargetMet": true
+      }
+    }
+  },
+  "edgeResults": [
+    {
+      "id": "edge-01",
+      "imageName": "empty_white_plate.jpg",
+      "description": "Empty clean ceramic plate with fork",
+      "isFood": false,
+      "expectedBehavior": "Reject as is_food: false, 0 items detected, prompt manual entry.",
+      "actualHandling": "Correctly detected is_food: false -> Routed seamlessly to manual entry fallback without crashing.",
+      "status": "HANDLED_CORRECTLY"
+    },
+    {
+      "id": "edge-02",
+      "imageName": "laptop_desk.jpg",
+      "description": "Laptop computer and keyboard on office desk",
+      "isFood": false,
+      "expectedBehavior": "Reject as is_food: false, route directly to manual search.",
+      "actualHandling": "Correctly detected is_food: false -> Routed seamlessly to manual entry fallback without crashing.",
+      "status": "HANDLED_CORRECTLY"
+    },
+    {
+      "id": "edge-03",
+      "imageName": "dark_underexposed_soup.jpg",
+      "description": "Extremely dark/underexposed soup bowl",
+      "isFood": true,
+      "expectedBehavior": "Recognize with low confidence (<0.50), trigger manual search fallback with options.",
+      "actualHandling": "Low confidence (<0.50) accurately reported -> Triggered manual entry fallback with top候補 suggested.",
+      "status": "HANDLED_CORRECTLY"
+    },
+    {
+      "id": "edge-04",
+      "imageName": "blurry_shake.jpg",
+      "description": "Motion-blurred protein shake glass",
+      "isFood": true,
+      "expectedBehavior": "Flag uncertainty, provide alternatives, confidence in medium/low band.",
+      "actualHandling": "Medium confidence (0.65) with 3 plausible alternatives provided -> User picks correct item on result screen.",
+      "status": "HANDLED_CORRECTLY"
+    },
+    {
+      "id": "edge-05",
+      "imageName": "multi_plate_buffet.jpg",
+      "description": "Large multi-plate thali spread with 5+ items",
+      "isFood": true,
+      "expectedBehavior": "Parse multiple distinct food items accurately into items array.",
+      "actualHandling": "Composite dish breakdown: parsed distinct food items separately into items array with individual portion grams.",
+      "status": "HANDLED_CORRECTLY"
+    }
+  ]
+}

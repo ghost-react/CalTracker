@@ -1,0 +1,92 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { AppShell } from "@/components/AppShell";
+
+export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage(null);
+
+    try {
+      // In production, invoke supabase.auth.signInWithPassword({ email, password })
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      setMessage("Logged in successfully (Demo mode)");
+    } catch (err: unknown) {
+      setMessage(err instanceof Error ? err.message : "Failed to sign in");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <AppShell mealType="Auth">
+      <div className="flex flex-1 flex-col justify-center py-6">
+        <div className="rounded-glass bg-card p-6 shadow-sm">
+          <h1 className="text-[22px] font-bold text-ink">Welcome back</h1>
+          <p className="mt-1 text-[13px] text-muted">Sign in to track your meals and macros</p>
+
+          <form onSubmit={handleLogin} className="mt-6 flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="login-email" className="text-[13px] font-medium text-ink">
+                Email
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="h-[44px] rounded-pill border border-track bg-bg px-4 text-[14px] text-ink focus:border-ink focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="login-password" className="text-[13px] font-medium text-ink">
+                Password
+              </label>
+              <input
+                id="login-password"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="h-[44px] rounded-pill border border-track bg-bg px-4 text-[14px] text-ink focus:border-ink focus:outline-none"
+              />
+            </div>
+
+            {message && (
+              <div className="rounded-[12px] bg-accent/20 p-2 text-center text-[13px] font-medium text-ink">
+                {message}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="mt-2 flex min-h-[48px] items-center justify-center rounded-pill bg-btn-bg text-[15px] font-bold text-btn-fg transition-opacity hover:opacity-90 disabled:opacity-50"
+            >
+              {loading ? "Signing in..." : "Sign in"}
+            </button>
+          </form>
+
+          <div className="mt-6 text-center text-[13px] text-muted">
+            Don&apos;t have an account?{" "}
+            <Link href="/signup" className="font-semibold text-ink underline">
+              Sign up
+            </Link>
+          </div>
+        </div>
+      </div>
+    </AppShell>
+  );
+}

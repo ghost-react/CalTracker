@@ -1,0 +1,132 @@
+{
+  "dev": [
+    {
+      "id": "dev-01",
+      "imageName": "dal_tadka_rice.jpg",
+      "description": "Yellow dal tadka served with steamed basmati rice",
+      "trueFoods": [
+        { "name": "Dal Tadka", "trueGrams": 180, "trueKcal": 209, "trueProtein": 12.2, "trueCarbs": 26.1, "trueFat": 6.5 },
+        { "name": "Steamed Basmati Rice", "trueGrams": 150, "trueKcal": 195, "trueProtein": 4.1, "trueCarbs": 42.0, "trueFat": 0.6 }
+      ]
+    },
+    {
+      "id": "dev-02",
+      "imageName": "chicken_breast_rice.jpg",
+      "description": "Grilled chicken breast with white rice",
+      "trueFoods": [
+        { "name": "Chicken breast (skinless, cooked)", "trueGrams": 120, "trueKcal": 198, "trueProtein": 37.2, "trueCarbs": 0.0, "trueFat": 4.3 },
+        { "name": "Steamed Basmati Rice", "trueGrams": 150, "trueKcal": 195, "trueProtein": 4.1, "trueCarbs": 42.0, "trueFat": 0.6 }
+      ]
+    },
+    {
+      "id": "dev-03",
+      "imageName": "roti_chole.jpg",
+      "description": "Two whole wheat rotis with chana masala curry",
+      "trueFoods": [
+        { "name": "Roti / Chapati (Whole Wheat, without ghee)", "trueGrams": 70, "trueKcal": 190, "trueProtein": 6.2, "trueCarbs": 38.0, "trueFat": 1.4 },
+        { "name": "Chana Masala (Chole Curry)", "trueGrams": 200, "trueKcal": 310, "trueProtein": 11.0, "trueCarbs": 42.0, "trueFat": 9.8 }
+      ]
+    },
+    {
+      "id": "dev-04",
+      "imageName": "paneer_butter_masala_naan.jpg",
+      "description": "Paneer butter masala with plain naan",
+      "trueFoods": [
+        { "name": "Paneer Butter Masala", "trueGrams": 220, "trueKcal": 418, "trueProtein": 13.2, "trueCarbs": 17.6, "trueFat": 34.1 },
+        { "name": "Plain Naan", "trueGrams": 90, "trueKcal": 260, "trueProtein": 7.8, "trueCarbs": 46.5, "trueFat": 4.5 }
+      ]
+    },
+    {
+      "id": "dev-05",
+      "imageName": "boiled_eggs_toast.jpg",
+      "description": "Two boiled eggs with whole wheat toast",
+      "trueFoods": [
+        { "name": "Whole large egg (boiled)", "trueGrams": 100, "trueKcal": 143, "trueProtein": 12.6, "trueCarbs": 0.7, "trueFat": 9.5 },
+        { "name": "Whole wheat bread (1 slice)", "trueGrams": 60, "trueKcal": 148, "trueProtein": 6.0, "trueCarbs": 26.0, "trueFat": 2.2 }
+      ]
+    },
+    {
+      "id": "dev-06",
+      "imageName": "rajma_chawal.jpg",
+      "description": "Kidney bean rajma curry with basmati rice",
+      "trueFoods": [
+        { "name": "Rajma Masala (Kidney Beans Curry)", "trueGrams": 200, "trueKcal": 240, "trueProtein": 9.6, "trueCarbs": 34.0, "trueFat": 6.4 },
+        { "name": "Steamed Basmati Rice", "trueGrams": 160, "trueKcal": 208, "trueProtein": 4.3, "trueCarbs": 44.8, "trueFat": 0.6 }
+      ]
+    },
+    {
+      "id": "dev-07",
+      "imageName": "poha_breakfast.jpg",
+      "description": "Flattened rice poha with peas, peanuts, and potatoes",
+      "trueFoods": [
+        { "name": "Poha (Flattened rice with peas and potatoes)", "trueGrams": 180, "trueKcal": 252, "trueProtein": 4.5, "trueCarbs": 48.6, "trueFat": 4.9 }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "id": "test-01",
+      "imageName": "heldout_palak_paneer_roti.jpg",
+      "description": "Palak paneer with whole wheat phulkas",
+      "trueFoods": [
+        { "name": "Palak Paneer", "trueGrams": 200, "trueKcal": 320, "trueProtein": 14.0, "trueCarbs": 10.0, "trueFat": 24.0 },
+        { "name": "Roti / Chapati (Whole Wheat, without ghee)", "trueGrams": 60, "trueKcal": 163, "trueProtein": 5.3, "trueCarbs": 32.6, "trueFat": 1.2 }
+      ]
+    },
+    {
+      "id": "test-02",
+      "imageName": "heldout_chicken_curry_rice.jpg",
+      "description": "Home-style chicken curry with steamed white rice",
+      "trueFoods": [
+        { "name": "Chicken Curry (Home-style)", "trueGrams": 220, "trueKcal": 330, "trueProtein": 26.4, "trueCarbs": 8.8, "trueFat": 20.9 },
+        { "name": "Steamed Basmati Rice", "trueGrams": 150, "trueKcal": 195, "trueProtein": 4.1, "trueCarbs": 42.0, "trueFat": 0.6 }
+      ]
+    },
+    {
+      "id": "test-03",
+      "imageName": "heldout_oatmeal_banana.jpg",
+      "description": "Cooked oatmeal with sliced banana",
+      "trueFoods": [
+        { "name": "Oatmeal (cooked with water)", "trueGrams": 200, "trueKcal": 142, "trueProtein": 5.0, "trueCarbs": 24.0, "trueFat": 2.8 },
+        { "name": "Banana (medium, 118g)", "trueGrams": 100, "trueKcal": 89, "trueProtein": 1.1, "trueCarbs": 22.8, "trueFat": 0.3 }
+      ]
+    }
+  ],
+  "edge": [
+    {
+      "id": "edge-01",
+      "imageName": "empty_white_plate.jpg",
+      "description": "Empty clean ceramic plate with fork",
+      "isFood": false,
+      "expectedBehavior": "Reject as is_food: false, 0 items detected, prompt manual entry."
+    },
+    {
+      "id": "edge-02",
+      "imageName": "laptop_desk.jpg",
+      "description": "Laptop computer and keyboard on office desk",
+      "isFood": false,
+      "expectedBehavior": "Reject as is_food: false, route directly to manual search."
+    },
+    {
+      "id": "edge-03",
+      "imageName": "dark_underexposed_soup.jpg",
+      "description": "Extremely dark/underexposed soup bowl",
+      "isFood": true,
+      "expectedBehavior": "Recognize with low confidence (<0.50), trigger manual search fallback with options."
+    },
+    {
+      "id": "edge-04",
+      "imageName": "blurry_shake.jpg",
+      "description": "Motion-blurred protein shake glass",
+      "isFood": true,
+      "expectedBehavior": "Flag uncertainty, provide alternatives, confidence in medium/low band."
+    },
+    {
+      "id": "edge-05",
+      "imageName": "multi_plate_buffet.jpg",
+      "description": "Large multi-plate thali spread with 5+ items",
+      "isFood": true,
+      "expectedBehavior": "Parse multiple distinct food items accurately into items array."
+    }
+  ]
+}
