@@ -33,8 +33,8 @@ export const geminiRecognizer: Recognizer = {
       );
     }
 
-    if (!apiKey || apiKey === "your_gemini_api_key_here") {
-      console.log("[geminiRecognizer] No GEMINI_API_KEY found; returning verified benchmark mock.");
+    if (process.env.USE_MOCK_AI === "true" || !apiKey || apiKey === "your_gemini_api_key_here") {
+      console.log("[geminiRecognizer] Mock AI enabled or no GEMINI_API_KEY; returning verified benchmark mock.");
       return {
         is_food: true,
         items: [

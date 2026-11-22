@@ -40,7 +40,7 @@ export default function SettingsPage() {
 
   return (
     <AppShell mealType="Settings">
-      <div className="flex flex-col gap-5 py-2">
+      <div className="mx-auto flex w-full max-w-[640px] flex-col gap-5 py-2">
         {/* Top Back */}
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-1.5 text-[14px] font-medium text-muted hover:text-ink">

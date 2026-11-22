@@ -73,7 +73,7 @@ export default function OnboardingPage() {
 
   return (
     <AppShell mealType="Welcome">
-      <div className="flex flex-1 flex-col justify-between py-2">
+      <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col justify-between py-2">
         {/* Progress Dots */}
         <div className="flex items-center justify-between pb-4">
           <div className="flex gap-1.5">

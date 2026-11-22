@@ -4,7 +4,7 @@ import { AppShell } from "@/components/AppShell";
 export default function TermsPage() {
   return (
     <AppShell>
-      <div className="space-y-6 pb-12 pt-2 text-ink">
+      <div className="mx-auto max-w-[768px] space-y-6 pb-12 pt-2 text-ink">
         <div className="rounded-2xl border border-amber/40 bg-amber/10 p-4 text-xs font-medium text-amber">
           ⚠️ <strong>LEGAL NOTICE:</strong> DRAFT DOCUMENT — Terms of Service draft requiring formal legal review prior to production availability.
         </div>

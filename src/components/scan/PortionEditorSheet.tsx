@@ -12,11 +12,11 @@ interface PortionEditorSheetProps {
 }
 
 /**
- * Portion Editor Bottom Sheet (UI Design Spec 7 & Task 2.8)
- * - Accessible modal dialog with backdrop
- * - Numeric grams input and slider
+ * Responsive Portion Editor (UI Design Spec 7 & Task 2.8):
+ * - Phone (<640px): Slide-up bottom sheet
+ * - Tablet & Desktop (>=640px): Centered modal dialog (~500px) with backdrop blur
+ * - Focus trap & Escape key dismissal
  * - Live recalculation of calories and macros
- * - Serving unit presets (katori, cup, roti, etc.)
  */
 export function PortionEditorSheet({
   isOpen,
@@ -34,11 +34,22 @@ export function PortionEditorSheet({
     }
   }, [item]);
 
+  // Handle Escape key to close dialog
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen || !item) return null;
 
   // Recalculate live macros based on current grams
   const ratio = grams / 100;
-  // If base 100g numbers exist, calculate; otherwise scale from item.kcal / (item.grams / 100)
   const baseKcalPer100 = item.grams > 0 ? (item.kcal / item.grams) * 100 : 150;
   const baseProteinPer100 = item.grams > 0 ? (item.protein / item.grams) * 100 : 5;
   const baseCarbsPer100 = item.grams > 0 ? (item.carbs / item.grams) * 100 : 20;
@@ -64,40 +75,45 @@ export function PortionEditorSheet({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-xs transition-opacity">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs transition-opacity sm:items-center sm:p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="portion-editor-title"
-        className="w-full max-w-[430px] rounded-t-[28px] bg-card p-6 shadow-2xl animate-in slide-in-from-bottom duration-200"
+        className="w-full max-w-full rounded-t-[28px] border border-glass-border bg-card p-6 shadow-2xl transition-all animate-in slide-in-from-bottom duration-200 sm:max-w-[500px] sm:rounded-[28px] sm:zoom-in-95"
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-4">
-          <h2 id="portion-editor-title" className="text-[18px] font-bold text-ink">
+          <h2 id="portion-editor-title" className="text-[18px] font-bold text-ink sm:text-[20px]">
             Edit Portion
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close portion editor"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Current Food Name */}
-        <div className="text-[16px] font-semibold text-ink">
+        <div className="text-[16px] font-semibold text-ink sm:text-[18px]">
           {selectedAlternative || item.name}
         </div>
-        <p className="text-[12px] text-muted">
+        <p className="text-[12px] text-muted sm:text-[13px]">
           Adjust portion grams or choose a standard serving
         </p>
 
         {/* Alternatives / Swap candidates (if any) */}
         {item.alternatives && item.alternatives.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="text-[12px] font-medium text-muted self-center">Not right?</span>
+            <span className="self-center text-[12px] font-medium text-muted">Not right?</span>
             {item.alternatives.map((alt, idx) => (
               <button
                 key={idx}
@@ -105,8 +121,8 @@ export function PortionEditorSheet({
                 onClick={() => setSelectedAlternative(alt)}
                 className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                   selectedAlternative === alt
-                    ? "bg-accent text-fixed-dark border border-fixed-dark"
-                    : "bg-bg text-ink border border-track hover:border-ink"
+                    ? "border border-fixed-dark bg-accent text-fixed-dark"
+                    : "border border-track bg-bg text-ink hover:border-ink"
                 }`}
               >
                 {alt}
@@ -116,22 +132,22 @@ export function PortionEditorSheet({
         )}
 
         {/* Live Macro Display */}
-        <div className="mt-5 grid grid-cols-4 gap-2 rounded-item bg-bg p-3 text-center">
+        <div className="mt-5 grid grid-cols-4 gap-2 rounded-item bg-bg p-3 text-center sm:p-4">
           <div>
-            <div className="text-[11px] text-muted">Calories</div>
-            <div className="text-[16px] font-bold text-ink">{currentKcal}</div>
+            <div className="text-[11px] text-muted sm:text-[12px]">Calories</div>
+            <div className="text-[16px] font-bold text-ink sm:text-[20px]">{currentKcal}</div>
           </div>
           <div>
-            <div className="text-[11px] text-muted">Protein</div>
-            <div className="text-[16px] font-bold text-ink">{currentProtein}g</div>
+            <div className="text-[11px] text-muted sm:text-[12px]">Protein</div>
+            <div className="text-[16px] font-bold text-ink sm:text-[20px]">{currentProtein}g</div>
           </div>
           <div>
-            <div className="text-[11px] text-muted">Carbs</div>
-            <div className="text-[16px] font-bold text-ink">{currentCarbs}g</div>
+            <div className="text-[11px] text-muted sm:text-[12px]">Carbs</div>
+            <div className="text-[16px] font-bold text-ink sm:text-[20px]">{currentCarbs}g</div>
           </div>
           <div>
-            <div className="text-[11px] text-muted">Fat</div>
-            <div className="text-[16px] font-bold text-ink">{currentFat}g</div>
+            <div className="text-[11px] text-muted sm:text-[12px]">Fat</div>
+            <div className="text-[16px] font-bold text-ink sm:text-[20px]">{currentFat}g</div>
           </div>
         </div>
 
@@ -174,7 +190,7 @@ export function PortionEditorSheet({
                 className={`flex-1 rounded-pill py-1.5 text-[12px] font-medium transition-colors ${
                   grams === preset
                     ? "bg-ink text-bg"
-                    : "bg-bg text-muted hover:text-ink border border-track"
+                    : "border border-track bg-bg text-muted hover:text-ink"
                 }`}
               >
                 {preset}g
@@ -188,7 +204,7 @@ export function PortionEditorSheet({
           <button
             type="button"
             onClick={onClose}
-            className="flex min-h-[48px] flex-1 items-center justify-center rounded-pill border border-track bg-bg text-[14px] font-semibold text-ink"
+            className="flex min-h-[48px] flex-1 items-center justify-center rounded-pill border border-track bg-bg text-[14px] font-semibold text-ink hover:opacity-80"
           >
             Cancel
           </button>

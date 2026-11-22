@@ -5,7 +5,7 @@ import { AppShell } from "@/components/AppShell";
 export default function OfflinePage() {
   return (
     <AppShell>
-      <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
+      <div className="mx-auto flex min-h-[60vh] max-w-[480px] flex-col items-center justify-center text-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-track text-muted">
           <WifiOff className="h-8 w-8 text-ink" />
         </div>

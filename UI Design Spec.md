@@ -20,19 +20,49 @@ This document describes how to rebuild the CalTracker scan-result screen exactly
 5. Actions: Save to Lunch (primary), Enter manually (text link)
 6. Bottom navigation: Diary, Scan (center), Insights
 
-## 3. Layout and Spacing
+## 3. Layout, Breakpoints and Responsive System
 
-| Property | Value |
-| --- | --- |
-| Frame | 390 × 844 px, `box-sizing: border-box`, `overflow: hidden` |
-| Page padding | 20 px left/right/top, 96 px bottom (clears the nav bar) |
-| Main column | Flex column, **16 px** gap between sections |
-| Glass panel top margin | +4 px |
-| Macro grid | 3 equal columns, 10 px gap |
-| Action stack gap | 4 px |
-| Minimum touch target | 44 px height on all buttons |
+### 3.1 Breakpoints
 
-For the website version, keep this as a mobile-first column with a max width of about 430 px centered on larger screens, or switch to a two-column layout on desktop (sticker and info on the left, macros and items on the right).
+CalTracker uses a mobile-first responsive architecture supporting phone, tablet, and desktop viewports:
+
+| Breakpoint | Viewport Range | Navigation Pattern | Layout Architecture |
+| --- | --- | --- | --- |
+| **Phone** (default) | `< 640px` | Bottom navigation bar (56px + safe-area) with raised lime center Scan button | Single fluid column, max 100vw, safe-area padding |
+| **Tablet** (`sm` & `md`) | `640px – 1023px` | 72px left icon rail (`TabletRail`) with brand dot, circular scan button, nav links | Single fluid column centered with `pl-[72px]`, sticker up to 200px |
+| **Desktop** (`lg`) | `1024px – 1279px` | 240px left sidebar (`Sidebar`) with logo, prominent lime Scan button, links, theme switch | 2-column result screen & 2-pane diary layout, `pl-[240px]` |
+| **Wide Desktop** (`xl`) | `1280px+` | 240px left sidebar (`Sidebar`) | Centered main content area capped at **1200px** with auto margins |
+
+### 3.2 Spacing & Geometry Rules
+
+| Property | Phone (< 640px) | Tablet (640 – 1023px) | Desktop (1024px+) |
+| --- | --- | --- | --- |
+| Page container | `min-h-[100dvh] w-full px-4 pt-3 pb-24` | `min-h-[100dvh] pl-[72px] px-6 py-6` | `min-h-[100dvh] pl-[240px] px-8 py-8` |
+| Max content width | `100%` | `720px` centered | `1200px` centered |
+| Glass panel sticker position | Strictly **left** of info column | Strictly **left** of info column | Strictly **left** of info column |
+| Sticker photo size | `150 × 150 px` | `190 × 190 px` | `220 × 220 px` (up to 240px) |
+| Scan result layout | Single column stack | Single column stack | 2-column grid (`5/12` left sticky panel, `7/12` right controls) |
+| Diary layout | Single column stack | Single column stack | 2-pane grid (`4-5/12` sticky summary, `7-8/12` meal groups) |
+| Overlays / sheets | Bottom sheet drawer | Centered dialog (`max-w-[500px]`) | Centered dialog (`max-w-[540px]`) |
+| Touch targets | Min 44 × 44 px | Min 44 × 44 px | Min 44 × 44 px |
+
+### 3.3 Navigation Adaptations
+
+1. **Phone (< 640px):**
+   - Header shows CalTracker logo, date pill, and theme switch.
+   - Fixed bottom navigation bar with raised lime circular Scan button.
+2. **Tablet (640px – 1023px):**
+   - Bottom nav is completely hidden (`sm:hidden`).
+   - Left 72px vertical icon rail provides comfortable thumb access without straining two-handed tablet grips.
+3. **Desktop (1024px+):**
+   - Bottom nav is completely hidden.
+   - Left 240px fixed sidebar contains branding, quick-action scan button, full navigation labels, live theme toggle, and account/legal links.
+   - Content area top bar displays page context and date.
+
+### 3.4 Upload Experience across Form Factors
+
+- **Phone & Tablet:** Native file input (`accept="image/*" capture="environment"`), camera roll, and direct camera trigger.
+- **Desktop:** Multi-modal dropzone supporting drag-and-drop file upload, file explorer button, clipboard paste listener (`Ctrl+V` / `Cmd+V`), and live webcam capture via `navigator.mediaDevices.getUserMedia`.
 
 ## 4. Design Tokens
 

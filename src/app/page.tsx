@@ -150,90 +150,93 @@ export default function DiaryPage() {
       mealType="Diary"
       dateStr={isCurrentDayToday ? `Today · ${format(currentDate, "d MMM")}` : format(currentDate, "EEE · d MMM")}
     >
-      <div className="flex flex-col gap-4">
-        {/* Top Date Navigation Bar */}
-        <div className="flex items-center justify-between rounded-pill bg-card px-3 py-2 shadow-xs border border-track">
-          <button
-            type="button"
-            onClick={handlePrevDay}
-            aria-label="Previous day"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-bg transition-colors"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start">
+        {/* Left Pane on Desktop: Date Nav & Summary Card */}
+        <div className="flex flex-col gap-4 lg:col-span-5 xl:col-span-4 lg:sticky lg:top-6 lg:self-start">
+          {/* Top Date Navigation Bar */}
+          <div className="flex items-center justify-between rounded-pill bg-card px-3 py-2 shadow-xs border border-track">
+            <button
+              type="button"
+              onClick={handlePrevDay}
+              aria-label="Previous day"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-bg transition-colors"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
 
-          <div className="flex items-center gap-1.5 text-[14px] font-bold text-ink">
-            <span>
-              {isCurrentDayToday ? "Today, " : ""}
-              {format(currentDate, "EEEE, d MMMM")}
-            </span>
+            <div className="flex items-center gap-1.5 text-[14px] font-bold text-ink">
+              <span>
+                {isCurrentDayToday ? "Today, " : ""}
+                {format(currentDate, "EEEE, d MMMM")}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNextDay}
+              disabled={isCurrentDayToday}
+              aria-label="Next day"
+              className={`flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors ${
+                isCurrentDayToday ? "opacity-30 cursor-not-allowed" : "hover:bg-bg"
+              }`}
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={handleNextDay}
-            disabled={isCurrentDayToday}
-            aria-label="Next day"
-            className={`flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors ${
-              isCurrentDayToday ? "opacity-30 cursor-not-allowed" : "hover:bg-bg"
-            }`}
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Daily Summary Card (24px radius) */}
-        <section className="rounded-item bg-card p-5 shadow-sm flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-[12px] font-normal uppercase tracking-wider text-muted">
-                Calories Consumed
-              </span>
-              <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="text-[34px] font-bold leading-none text-ink">
-                  {dailyTotals.kcal}
+          {/* Daily Summary Card (24px radius) */}
+          <section className="rounded-item bg-card p-5 shadow-sm flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <span className="text-[12px] font-normal uppercase tracking-wider text-muted">
+                  Calories Consumed
                 </span>
-                <span className="text-[14px] font-medium text-muted">
-                  / {goals.kcal} kcal
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <span className="text-[34px] sm:text-[38px] lg:text-[42px] font-bold leading-none text-ink">
+                    {dailyTotals.kcal}
+                  </span>
+                  <span className="text-[14px] font-medium text-muted">
+                    / {goals.kcal} kcal
+                  </span>
+                </div>
+              </div>
+
+              {/* Calorie Left / Over badge */}
+              <div className="text-right">
+                <span
+                  className={`inline-block rounded-full px-3 py-1 text-[12px] font-bold ${
+                    isOverKcal
+                      ? "bg-amber/20 text-ink border border-amber/40"
+                      : "bg-accent text-fixed-dark"
+                  }`}
+                >
+                  {isOverKcal ? `${Math.abs(kcalDiff)} kcal over` : `${kcalDiff} kcal left`}
                 </span>
               </div>
             </div>
 
-            {/* Calorie Left / Over badge */}
-            <div className="text-right">
-              <span
-                className={`inline-block rounded-full px-3 py-1 text-[12px] font-bold ${
-                  isOverKcal
-                    ? "bg-amber/20 text-ink border border-amber/40"
-                    : "bg-accent text-fixed-dark"
+            {/* Calorie Progress Bar */}
+            <div className="h-[8px] w-full rounded-full bg-track overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${
+                  isOverKcal ? "bg-amber" : "bg-ink"
                 }`}
-              >
-                {isOverKcal ? `${Math.abs(kcalDiff)} kcal over` : `${kcalDiff} kcal left`}
-              </span>
+                style={{ width: `${progressPercent}%` }}
+              />
             </div>
-          </div>
 
-          {/* Calorie Progress Bar */}
-          <div className="h-[8px] w-full rounded-full bg-track overflow-hidden">
-            <div
-              className={`h-full rounded-full transition-all duration-300 ${
-                isOverKcal ? "bg-amber" : "bg-ink"
-              }`}
-              style={{ width: `${progressPercent}%` }}
+            {/* Macro Cards */}
+            <MacroCards
+              protein={dailyTotals.protein}
+              carbs={dailyTotals.carbs}
+              fat={dailyTotals.fat}
+              goals={{ protein: goals.protein, carbs: goals.carbs, fat: goals.fat }}
             />
-          </div>
+          </section>
+        </div>
 
-          {/* Macro Cards */}
-          <MacroCards
-            protein={dailyTotals.protein}
-            carbs={dailyTotals.carbs}
-            fat={dailyTotals.fat}
-            goals={{ protein: goals.protein, carbs: goals.carbs, fat: goals.fat }}
-          />
-        </section>
-
-        {/* Grouped Meal Sections */}
-        <div className="flex flex-col gap-3">
+        {/* Right Pane on Desktop: Grouped Meal Sections */}
+        <div className="flex flex-col gap-4 lg:col-span-7 xl:col-span-8">
           {mealTypes.map((type) => {
             const mealEntries = entries.filter((e) => e.mealType === type);
             const mealKcal = mealEntries.reduce((acc, e) => acc + e.totalKcal, 0);
@@ -242,7 +245,7 @@ export default function DiaryPage() {
               <div key={type} className="flex flex-col gap-2">
                 {/* Section Title */}
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="text-[15px] font-bold capitalize text-ink">
+                  <h2 className="text-[15px] sm:text-[16px] font-bold capitalize text-ink">
                     {type}
                   </h2>
                   <span className="text-[13px] font-semibold text-muted">
@@ -256,12 +259,12 @@ export default function DiaryPage() {
                     {mealEntries.map((entry) => (
                       <div
                         key={entry.id}
-                        className="rounded-item bg-card p-3.5 shadow-xs border border-track flex flex-col gap-2"
+                        className="rounded-item bg-card p-3.5 sm:p-4 shadow-xs border border-track flex flex-col gap-2"
                       >
                         <div className="flex items-start justify-between">
                           <div className="flex items-center gap-3">
                             {/* Sticker or Icon */}
-                            <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-bg border border-track overflow-hidden">
+                            <div className="flex h-10 w-10 sm:h-12 sm:w-12 flex-none items-center justify-center rounded-xl bg-bg border border-track overflow-hidden">
                               {entry.stickerPath ? (
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
@@ -276,7 +279,7 @@ export default function DiaryPage() {
 
                             <div>
                               <div className="flex items-center gap-2">
-                                <span className="text-[14px] font-bold text-ink">
+                                <span className="text-[14px] sm:text-[15px] font-bold text-ink">
                                   {entry.items.map((i) => i.name).join(" + ")}
                                 </span>
                                 <span className="rounded-full bg-bg px-2 py-0.5 text-[10px] font-bold uppercase text-muted">
@@ -294,7 +297,7 @@ export default function DiaryPage() {
                             type="button"
                             onClick={() => handleDeleteEntry(entry)}
                             aria-label={`Delete ${entry.mealType} entry`}
-                            className="text-muted hover:text-red-500 p-1"
+                            className="text-muted hover:text-red-500 p-1 rounded-full transition-colors"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -344,7 +347,7 @@ export default function DiaryPage() {
                   </div>
                 ) : (
                   /* Empty state for this meal */
-                  <div className="flex items-center justify-between rounded-item bg-card p-3.5 shadow-xs border border-dashed border-track">
+                  <div className="flex items-center justify-between rounded-item bg-card p-3.5 sm:p-4 shadow-xs border border-dashed border-track">
                     <span className="text-[13px] text-muted">Nothing logged yet</span>
                     <div className="flex items-center gap-1.5">
                       <Link
@@ -370,19 +373,19 @@ export default function DiaryPage() {
 
       {/* Undo Toast */}
       {undoToast && (
-        <div className="fixed bottom-24 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-pill bg-fixed-dark px-4 py-2.5 text-[13px] text-white shadow-lg animate-in fade-in slide-in-from-bottom duration-200">
+        <div className="fixed bottom-20 sm:bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-pill bg-fixed-dark px-4 py-2.5 text-[13px] text-white shadow-lg animate-in fade-in slide-in-from-bottom duration-200">
           <span>{undoToast.message}</span>
           <button
             type="button"
             onClick={handleUndoDelete}
-            className="font-bold text-accent underline"
+            className="font-bold text-accent underline hover:opacity-90"
           >
             Undo
           </button>
         </div>
       )}
 
-      {/* Portion Editor Bottom Sheet */}
+      {/* Portion Editor Bottom Sheet / Dialog */}
       <PortionEditorSheet
         isOpen={editingItem !== null}
         item={editingItem ? editingItem.item : null}

@@ -28,8 +28,8 @@ export default function SignUpPage() {
 
   return (
     <AppShell mealType="Auth">
-      <div className="flex flex-1 flex-col justify-center py-6">
-        <div className="rounded-glass bg-card p-6 shadow-sm">
+      <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-6">
+        <div className="rounded-glass bg-card p-6 sm:p-8 shadow-sm border border-track">
           <h1 className="text-[22px] font-bold text-ink">Create account</h1>
           <p className="mt-1 text-[13px] text-muted">Start tracking calories and macros in seconds</p>
 

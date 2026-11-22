@@ -159,15 +159,26 @@ export default function ManualEntryPage() {
     }
   };
 
+  // Keyboard accessibility: Escape closes modal
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isCustomModalOpen) {
+        setIsCustomModalOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isCustomModalOpen]);
+
   return (
     <AppShell mealType="Add Food">
-      <div className="flex flex-col gap-4">
+      <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5">
         {/* Header navigation */}
         <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={() => router.back()}
-            className="flex items-center gap-1.5 text-[14px] font-medium text-muted hover:text-ink"
+            className="flex items-center gap-1.5 text-[14px] font-medium text-muted hover:text-ink transition-colors"
           >
             <ArrowLeft className="h-4 w-4" /> Back
           </button>
@@ -336,8 +347,16 @@ export default function ManualEntryPage() {
 
       {/* Custom Food Modal */}
       {isCustomModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-[400px] rounded-glass bg-card p-6 shadow-2xl">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="New Custom Food"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsCustomModalOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in duration-200"
+        >
+          <div className="w-full max-w-[440px] sm:max-w-[480px] rounded-glass sm:rounded-[28px] bg-card p-6 shadow-2xl border border-track">
             <div className="flex items-center justify-between pb-3 border-b border-track">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-accent" />
@@ -346,7 +365,8 @@ export default function ManualEntryPage() {
               <button
                 type="button"
                 onClick={() => setIsCustomModalOpen(false)}
-                className="text-muted hover:text-ink p-1"
+                aria-label="Close dialog"
+                className="text-muted hover:text-ink p-1 rounded-full transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
