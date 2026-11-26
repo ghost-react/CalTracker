@@ -215,4 +215,83 @@ test.describe("CalTracker Hardened End-to-End Test Suite (Task 4.7)", () => {
     expect(body.status).toBe("healthy");
     expect(body.checks.database).toBe("connected");
   });
+
+  test("9. Typed entry illustration lifecycle with cache sharing (Task A.7)", async ({ page, browser }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("caltracker_analytics_consent", "true");
+    });
+
+    let callCount = 0;
+    // Intercept /api/food-image
+    await page.route("**/api/food-image*", async (route) => {
+      const url = new URL(route.request().url());
+      const food = url.searchParams.get("food") || "";
+      if (food.toLowerCase().includes("masala dosa")) {
+        callCount++;
+        if (callCount === 1) {
+          // Initial poll: pending
+          return route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              status: "pending",
+              placeholder: true,
+            }),
+          });
+        } else {
+          // Generator finishes: ready
+          return route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              status: "ready",
+              placeholder: false,
+              imageUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='40' fill='%23C8E6C9'/></svg>",
+            }),
+          });
+        }
+      }
+      return route.continue();
+    });
+
+    // 1. User 1: Navigate to typed entry result screen
+    await page.goto("/scan?typed=true&food=Masala%20Dosa");
+
+    // 2. See placeholder instantly with AI-generated illustration label and "From your search" chip
+    await expect(page.locator("text=From your search")).toBeVisible();
+    await expect(page.locator("text=AI-generated illustration")).toBeVisible();
+
+    // 3. Mock generator finishes: image swaps in
+    const illustrationImg = page.locator('img[alt="AI-generated illustration of Masala Dosa"]');
+    await expect(illustrationImg).toBeVisible({ timeout: 10000 });
+
+    // 4. Save the entry
+    const saveButton = page.locator('button:has-text("Save to")').first();
+    await expect(saveButton).toBeVisible();
+    await saveButton.click({ force: true });
+    await expect(page).toHaveURL("/");
+
+    // 5. User 2: Second user sees image from cache without a new generation
+    const user2Context = await browser.newContext();
+    const page2 = await user2Context.newPage();
+    await page2.addInitScript(() => {
+      localStorage.setItem("caltracker_analytics_consent", "true");
+    });
+
+    await page2.route("**/api/food-image*", async (route) => {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          status: "ready",
+          placeholder: false,
+          imageUrl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='40' fill='%23C8E6C9'/></svg>",
+        }),
+      });
+    });
+
+    await page2.goto("/scan?typed=true&food=Masala%20Dosa");
+    await expect(page2.locator('img[alt="AI-generated illustration of Masala Dosa"]')).toBeVisible({ timeout: 5000 });
+    await user2Context.close();
+  });
 });

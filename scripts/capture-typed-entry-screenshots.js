@@ -18,7 +18,7 @@ async function waitForServer(url, timeoutMs = 25000) {
 }
 
 async function main() {
-  const artifactDir = "C:\\Users\\laksh\\.gemini\\antigravity\\brain\\cb7a9c02-fbee-49c3-b91e-c4b1726619f3";
+  const artifactDir = process.env.ARTIFACT_DIR || "C:\\Users\\laksh\\.gemini\\antigravity\\brain\\f9f9f6d5-0ebe-4830-b5ae-1c93deb2e018";
   if (!fs.existsSync(artifactDir)) {
     fs.mkdirSync(artifactDir, { recursive: true });
   }
