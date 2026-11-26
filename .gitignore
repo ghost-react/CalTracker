@@ -6,6 +6,10 @@
 
 # Testing
 /coverage
+/test-results/
+
+# Beta Invites (Private plaintext codes)
+evals/beta-invites.txt
 
 # Next.js build output
 /.next/

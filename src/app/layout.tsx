@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ConsentBanner from "@/components/ConsentBanner";
+import { BetaBanner } from "@/components/BetaBanner";
 import { PwaRegister } from "@/components/PwaRegister";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import "./globals.css";
@@ -42,6 +43,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <BetaBanner />
           <InstallPrompt />
           {children}
           <ConsentBanner />
