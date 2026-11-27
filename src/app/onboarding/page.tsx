@@ -45,10 +45,10 @@ export default function OnboardingPage() {
     units,
   });
 
-  const finalKcal = customKcal ?? calculated.targetKcal;
-  const finalProtein = calculated.targetProtein;
-  const finalCarbs = calculated.targetCarbs;
-  const finalFat = calculated.targetFat;
+  const finalKcal = calculated.isUnder18 ? 0 : (customKcal ?? calculated.targetKcal);
+  const finalProtein = calculated.isUnder18 ? 0 : calculated.targetProtein;
+  const finalCarbs = calculated.isUnder18 ? 0 : calculated.targetCarbs;
+  const finalFat = calculated.isUnder18 ? 0 : calculated.targetFat;
 
   const handleFinish = async () => {
     try {
@@ -56,6 +56,7 @@ export default function OnboardingPage() {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          age,
           kcal: finalKcal,
           protein: finalProtein,
           carbs: finalCarbs,
@@ -328,36 +329,48 @@ export default function OnboardingPage() {
             </div>
 
             {/* Target Card */}
-            <div className="rounded-glass bg-card p-5 shadow-sm border border-track">
-              <span className="text-[12px] uppercase text-muted font-bold">Recommended Calorie Target</span>
-              <div className="flex items-baseline gap-2 mt-1">
-                <input
-                  type="number"
-                  min={MIN_CALORIE_TARGET}
-                  max="5000"
-                  value={finalKcal}
-                  onChange={(e) => setCustomKcal(parseInt(e.target.value) || MIN_CALORIE_TARGET)}
-                  className="h-[52px] w-32 rounded-pill border border-track bg-bg px-3 text-[28px] font-bold text-ink focus:border-ink focus:outline-none"
-                />
-                <span className="text-[16px] text-muted font-medium">kcal / day</span>
+            {calculated.isUnder18 ? (
+              <div className="rounded-glass bg-card p-5 shadow-sm border border-track">
+                <div className="flex items-center gap-2 text-amber font-semibold text-[14px]">
+                  <AlertCircle className="h-4 w-4" />
+                  <span>Calorie targets disabled for users under 18</span>
+                </div>
+                <p className="mt-2 text-[13px] text-muted leading-relaxed">
+                  CalTracker does not recommend restrictive calorie targets for minors under age 18. You can use CalTracker freely to log your meals and discover nutritional composition without calorie constraint goals.
+                </p>
               </div>
+            ) : (
+              <div className="rounded-glass bg-card p-5 shadow-sm border border-track">
+                <span className="text-[12px] uppercase text-muted font-bold">Recommended Calorie Target</span>
+                <div className="flex items-baseline gap-2 mt-1">
+                  <input
+                    type="number"
+                    min={MIN_CALORIE_TARGET}
+                    max="5000"
+                    value={finalKcal}
+                    onChange={(e) => setCustomKcal(parseInt(e.target.value) || MIN_CALORIE_TARGET)}
+                    className="h-[52px] w-32 rounded-pill border border-track bg-bg px-3 text-[28px] font-bold text-ink focus:border-ink focus:outline-none"
+                  />
+                  <span className="text-[16px] text-muted font-medium">kcal / day</span>
+                </div>
 
-              {/* Macro breakdown */}
-              <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-track">
-                <div>
-                  <span className="text-[11px] text-muted font-medium">Protein (25%)</span>
-                  <div className="text-[16px] font-bold text-ink mt-0.5">{finalProtein}g</div>
-                </div>
-                <div>
-                  <span className="text-[11px] text-muted font-medium">Carbs (45%)</span>
-                  <div className="text-[16px] font-bold text-ink mt-0.5">{finalCarbs}g</div>
-                </div>
-                <div>
-                  <span className="text-[11px] text-muted font-medium">Fat (30%)</span>
-                  <div className="text-[16px] font-bold text-ink mt-0.5">{finalFat}g</div>
+                {/* Macro breakdown */}
+                <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-track">
+                  <div>
+                    <span className="text-[11px] text-muted font-medium">Protein (25%)</span>
+                    <div className="text-[16px] font-bold text-ink mt-0.5">{finalProtein}g</div>
+                  </div>
+                  <div>
+                    <span className="text-[11px] text-muted font-medium">Carbs (45%)</span>
+                    <div className="text-[16px] font-bold text-ink mt-0.5">{finalCarbs}g</div>
+                  </div>
+                  <div>
+                    <span className="text-[11px] text-muted font-medium">Fat (30%)</span>
+                    <div className="text-[16px] font-bold text-ink mt-0.5">{finalFat}g</div>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             <p className="text-[11px] text-muted text-center">
               Nutrition values and calorie targets are approximations and not medical advice. Consult a physician for specific dietary requirements.
