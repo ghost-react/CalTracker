@@ -82,16 +82,34 @@ export function saveMealEntry(
   const entryId = `entry-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
   const loggedAt = input.loggedAt || new Date().toISOString();
 
-  const items = input.items.map((i, idx) => ({
-    id: `item-${entryId}-${idx}`,
-    name: i.name,
-    grams: i.grams,
-    kcal: i.kcal,
-    protein: i.protein,
-    carbs: i.carbs,
-    fat: i.fat,
-    userEdited: i.userEdited,
-  }));
+  // Recompute macros and totals strictly on the server from validated database/item values
+  const items = input.items.map((i, idx) => {
+    // If foodId matches a system food, verify against database per 100g values
+    const sysFood = i.foodId ? allFoods.find((f) => f.id === i.foodId) : null;
+    const computedKcal = sysFood
+      ? Math.round((sysFood.kcal_100g * i.grams) / 100)
+      : Math.round(i.kcal);
+    const computedProtein = sysFood
+      ? Math.round(((sysFood.protein_100g * i.grams) / 100) * 10) / 10
+      : Math.round(i.protein * 10) / 10;
+    const computedCarbs = sysFood
+      ? Math.round(((sysFood.carbs_100g * i.grams) / 100) * 10) / 10
+      : Math.round(i.carbs * 10) / 10;
+    const computedFat = sysFood
+      ? Math.round(((sysFood.fat_100g * i.grams) / 100) * 10) / 10
+      : Math.round(i.fat * 10) / 10;
+
+    return {
+      id: `item-${entryId}-${idx}`,
+      name: i.name,
+      grams: i.grams,
+      kcal: computedKcal,
+      protein: computedProtein,
+      carbs: computedCarbs,
+      fat: computedFat,
+      userEdited: i.userEdited,
+    };
+  });
 
   const totalKcal = items.reduce((acc, i) => acc + i.kcal, 0);
   const totalProtein = Math.round(items.reduce((acc, i) => acc + i.protein, 0) * 10) / 10;

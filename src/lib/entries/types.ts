@@ -31,12 +31,27 @@ export type CustomFoodFormInput = z.infer<typeof CustomFoodFormSchema>;
 export const MealItemSaveSchema = z
   .object({
     foodId: z.string().optional(),
-    name: z.string().min(1),
-    grams: z.number().positive(),
-    kcal: z.number().nonnegative(),
-    protein: z.number().nonnegative(),
-    carbs: z.number().nonnegative(),
-    fat: z.number().nonnegative(),
+    name: z.string().min(1, "Food name is required").max(100),
+    grams: z
+      .number({ invalid_type_error: "Grams must be a valid number" })
+      .positive("Grams must be greater than 0")
+      .max(5000, "Portion cannot exceed 5000g"),
+    kcal: z
+      .number({ invalid_type_error: "Calories must be a valid number" })
+      .nonnegative("Calories must be 0 or more")
+      .max(10000, "Calories cannot exceed 10000 kcal"),
+    protein: z
+      .number({ invalid_type_error: "Protein must be a valid number" })
+      .nonnegative("Protein must be 0 or more")
+      .max(1000, "Protein cannot exceed 1000g"),
+    carbs: z
+      .number({ invalid_type_error: "Carbs must be a valid number" })
+      .nonnegative("Carbs must be 0 or more")
+      .max(1000, "Carbs cannot exceed 1000g"),
+    fat: z
+      .number({ invalid_type_error: "Fat must be a valid number" })
+      .nonnegative("Fat must be 0 or more")
+      .max(1000, "Fat cannot exceed 1000g"),
     aiConfidence: z.number().optional(),
     userEdited: z.boolean().default(false),
   })
