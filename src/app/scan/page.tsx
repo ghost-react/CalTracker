@@ -36,6 +36,17 @@ export default function ScanPage() {
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [dailyTotals, setDailyTotals] = useState({ kcal: 0 });
   const [goals, setGoals] = useState({ kcal: 2000 });
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  // Abort in-flight scan requests on unmount (back navigation)
+  useEffect(() => {
+    return () => {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+        abortControllerRef.current = null;
+      }
+    };
+  }, []);
 
   // Load today's existing totals and goals for "After this meal" projection
   useEffect(() => {
@@ -236,6 +247,12 @@ export default function ScanPage() {
   const handleAnalyze = async () => {
     if (!selectedFile) return;
 
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     setStep("analyzing");
     setStatusMessage("Detecting food & portion sizes...");
 
@@ -249,6 +266,7 @@ export default function ScanPage() {
       const apiPromise = fetch("/api/scan", {
         method: "POST",
         body: formData,
+        signal: controller.signal,
       }).then(async (res) => {
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
@@ -269,9 +287,15 @@ export default function ScanPage() {
       setScanResult(mergedData);
       setStep("result");
     } catch (err: unknown) {
+      if (err instanceof Error && err.name === "AbortError") {
+        console.log("Meal photo analysis aborted by user navigation.");
+        return;
+      }
       console.error("Scan flow error:", err);
       setErrorMessage(err instanceof Error ? err.message : "Analysis failed");
       setStep("error");
+    } finally {
+      abortControllerRef.current = null;
     }
   };
 
