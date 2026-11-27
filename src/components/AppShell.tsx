@@ -28,8 +28,8 @@ export function AppShell({ children, mealType, title, dateStr }: AppShellProps) 
       <TabletRail />
 
       {/* 3. Main Content Container */}
-      <div className="flex min-h-[100dvh] flex-col transition-all sm:pl-[72px] lg:pl-[240px]">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-4 pt-3 pb-[calc(88px+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-6 sm:pb-8 lg:px-10 lg:py-8 lg:gap-6">
+      <div className="flex min-h-[100dvh] flex-col overflow-x-hidden transition-all sm:pl-[72px] lg:pl-[240px]">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col overflow-x-hidden px-4 pt-3 pb-[calc(88px+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-6 sm:pb-8 lg:px-10 lg:py-8 lg:gap-6">
           {/* Top Bar / Header */}
           <Header mealType={mealType} title={title} dateStr={dateStr} />
 

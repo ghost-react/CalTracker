@@ -181,13 +181,13 @@ export function PortionEditorSheet({
           />
 
           {/* Quick Serving Chips */}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2 overflow-x-auto py-1">
             {[50, 100, 150, 180, 250].map((preset) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => setGrams(preset)}
-                className={`flex-1 rounded-pill py-1.5 text-[12px] font-medium transition-colors ${
+                className={`min-w-[48px] flex-1 rounded-pill py-1.5 px-2 text-[12px] font-medium transition-colors ${
                   grams === preset
                     ? "bg-ink text-bg"
                     : "border border-track bg-bg text-muted hover:text-ink"
