@@ -6,8 +6,9 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const dateStr = searchParams.get("date") || new Date().toISOString().split("T")[0];
+    const tz = searchParams.get("tz") || undefined;
 
-    const data = getMealEntriesByDate(dateStr);
+    const data = getMealEntriesByDate(dateStr, "user-default", tz);
     return NextResponse.json({ date: dateStr, ...data });
   } catch (err: unknown) {
     return NextResponse.json(

@@ -20,7 +20,26 @@ export let currentUserGoals = {
   fat: 65,
   units: "metric" as "metric" | "imperial",
   isUnder18: false,
+  timezone: "Asia/Kolkata", // Default IANA timezone (or user local)
 };
+
+/**
+ * Format an ISO UTC timestamp into a YYYY-MM-DD calendar date in a target IANA timezone
+ */
+export function formatLocalDate(isoString: string, timezone: string = currentUserGoals.timezone || "UTC"): string {
+  try {
+    const d = new Date(isoString);
+    const formatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone: timezone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    return formatter.format(d); // Outputs YYYY-MM-DD
+  } catch {
+    return isoString.split("T")[0];
+  }
+}
 
 export function updateCurrentUserGoals(newGoals: Partial<typeof currentUserGoals>) {
   currentUserGoals = {
@@ -139,13 +158,15 @@ export function saveMealEntry(
  */
 export function getMealEntriesByDate(
   dateStr: string,
-  userId = "user-default"
+  userId = "user-default",
+  timezone?: string
 ): { entries: LoggedMealEntry[]; totals: { kcal: number; protein: number; carbs: number; fat: number } } {
+  const targetTz = timezone || currentUserGoals.timezone || "Asia/Kolkata";
   const entries = mealEntriesStore.filter((entry) => {
     if (entry.userId !== userId) return false;
-    // Extract local YYYY-MM-DD portion
-    const entryDate = entry.loggedAt.split("T")[0];
-    return entryDate === dateStr;
+    // Format entry's loggedAt timestamp into local calendar date using IANA timezone
+    const entryLocalDate = formatLocalDate(entry.loggedAt, targetTz);
+    return entryLocalDate === dateStr;
   });
 
   const totals = {
