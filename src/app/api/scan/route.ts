@@ -8,6 +8,23 @@ import { ScanResponseData } from "@/lib/ai/types";
 // Rate limiting in-memory fallback
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
+// Per-user concurrent scan lock with expiry (30 seconds)
+const activeScanLocks = new Map<string, number>();
+
+function acquireScanLock(userId: string, ttlMs = 30000): boolean {
+  const now = Date.now();
+  const existingLockTime = activeScanLocks.get(userId);
+  if (existingLockTime && now - existingLockTime < ttlMs) {
+    return false; // Scan already in progress
+  }
+  activeScanLocks.set(userId, now);
+  return true;
+}
+
+function releaseScanLock(userId: string) {
+  activeScanLocks.delete(userId);
+}
+
 function checkRateLimit(ip: string, limit = 20, windowMs = 60000): boolean {
   const now = Date.now();
   const entry = rateLimitMap.get(ip);
@@ -54,7 +71,18 @@ export async function POST(request: NextRequest) {
       data: { user },
     } = await supabase.auth.getUser();
 
-    const userId = user?.id || "guest-user-trial";
+    const userId = user?.id || ip || "guest-user-trial";
+
+    // Concurrency Lock: reject a second concurrent scan from the same user while one is active
+    if (!acquireScanLock(userId)) {
+      return NextResponse.json(
+        {
+          error: "A scan is already in progress. Please wait for it to complete.",
+          alreadyProcessing: true,
+        },
+        { status: 409 }
+      );
+    }
 
     // 2. Server-side Daily Scan Quota & Hard Spend Cap Check
     const dailyLimit = parseInt(process.env.DAILY_SCAN_LIMIT_FREE || "5", 10);
@@ -201,5 +229,10 @@ export async function POST(request: NextRequest) {
       },
       { status: 500 }
     );
+  } finally {
+    const ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
+    // We release lock in finally block
+    const userOrIp = ip || "guest-user-trial";
+    releaseScanLock(userOrIp);
   }
 }

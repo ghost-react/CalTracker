@@ -460,8 +460,9 @@ export default function ScanPage() {
           <div className="flex flex-col gap-3">
             <button
               type="button"
+              disabled={step === "analyzing"}
               onClick={handleAnalyze}
-              className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-btn-bg text-[15px] font-bold text-btn-fg shadow-md transition-opacity hover:opacity-90 active:scale-98"
+              className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-btn-bg text-[15px] font-bold text-btn-fg shadow-md transition-opacity hover:opacity-90 active:scale-98 disabled:opacity-50 disabled:pointer-events-none"
             >
               Analyze Photo
             </button>
