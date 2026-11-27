@@ -21,6 +21,22 @@ export default function SignUpPage() {
     setMessage(null);
     setIsError(false);
 
+    // Validate email format requiring domain and TLD (e.g. user@domain.com)
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!email || !emailRegex.test(email.trim())) {
+      setMessage("Please enter a valid email address with a domain (e.g. you@example.com).");
+      setIsError(true);
+      setLoading(false);
+      return;
+    }
+
+    if (!password || password.length < 8) {
+      setMessage("Password must be at least 8 characters long.");
+      setIsError(true);
+      setLoading(false);
+      return;
+    }
+
     if (!agreeTerms) {
       setMessage("You must agree to the Terms of Service and Privacy Policy to create an account.");
       setIsError(true);
