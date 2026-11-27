@@ -84,18 +84,49 @@ export function FoodImageTile({
     // Initial fetch
     fetchImage();
 
-    // Poll every 3 seconds if pending (stop after 60 seconds)
-    pollTimerRef.current = setInterval(() => {
-      if (Date.now() - startTimeRef.current > 60000) {
-        if (pollTimerRef.current) clearInterval(pollTimerRef.current);
-        return;
+    const startPolling = () => {
+      if (pollTimerRef.current) clearInterval(pollTimerRef.current);
+      pollTimerRef.current = setInterval(() => {
+        if (Date.now() - startTimeRef.current > 60000) {
+          if (pollTimerRef.current) clearInterval(pollTimerRef.current);
+          return;
+        }
+        // BUG-009: Check document visibility before dispatching poll
+        if (typeof document !== "undefined" && document.visibilityState !== "visible") {
+          return;
+        }
+        fetchImage();
+      }, 3000);
+    };
+
+    startPolling();
+
+    // Pause polling when tab is hidden, resume when visible
+    const handleVisibilityChange = () => {
+      if (typeof document === "undefined") return;
+      if (document.visibilityState === "visible") {
+        if (Date.now() - startTimeRef.current <= 60000) {
+          fetchImage();
+          startPolling();
+        }
+      } else {
+        if (pollTimerRef.current) {
+          clearInterval(pollTimerRef.current);
+          pollTimerRef.current = null;
+        }
       }
-      fetchImage();
-    }, 3000);
+    };
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+    }
 
     return () => {
       isMounted = false;
       if (pollTimerRef.current) clearInterval(pollTimerRef.current);
+      if (typeof document !== "undefined") {
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
+      }
     };
   }, [foodName, cuisineHint, initialImageUrl]);
 
