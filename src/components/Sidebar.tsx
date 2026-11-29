@@ -2,9 +2,10 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { BookOpen, Camera, BarChart2, Settings, Download, Trash2, Shield, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { BookOpen, Camera, BarChart2, Settings, Download, Trash2, Shield, X, LogOut } from "lucide-react";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { createClient } from "@/lib/supabase/client";
 
 /**
  * Desktop Left Sidebar (>= 1024px)
@@ -22,7 +23,9 @@ import { ThemeSwitch } from "./ThemeSwitch";
  */
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
   const accountMenuRef = useRef<HTMLDivElement>(null);
 
   const navLinks = [
@@ -30,6 +33,32 @@ export function Sidebar() {
     { href: "/insights", label: "Insights", icon: BarChart2 },
     { href: "/settings", label: "Settings", icon: Settings },
   ];
+
+  // Fetch current authenticated user
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      setUserEmail(data.user?.email || null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user?.email || null);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleSignOut = async () => {
+    setIsAccountMenuOpen(false);
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.push("/login");
+    router.refresh();
+  };
 
   // Close account menu on outside click or Escape key
   useEffect(() => {
@@ -53,6 +82,8 @@ export function Sidebar() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isAccountMenuOpen]);
+
+  const userInitial = userEmail ? userEmail.charAt(0).toUpperCase() : "U";
 
   return (
     <aside
@@ -122,16 +153,20 @@ export function Sidebar() {
           className="flex w-full items-center gap-3 rounded-full p-1.5 transition-colors hover:bg-track/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
         >
           <div className="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-fixed-dark/30 bg-accent text-[14px] font-bold text-fixed-dark">
-            U
+            {userInitial}
           </div>
-          <span className="text-[14px] font-medium text-ink">Account</span>
+          <div className="flex flex-col text-left overflow-hidden">
+            <span className="text-[14px] font-medium text-ink truncate">
+              {userEmail ? userEmail.split("@")[0] : "Account"}
+            </span>
+          </div>
         </button>
 
         {/* Account Menu Popover */}
         {isAccountMenuOpen && (
           <div className="absolute bottom-full left-0 mb-2 w-full rounded-item border border-track bg-card p-2 shadow-lg animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between px-2 py-1.5 border-b border-track/60 text-[11px] font-bold uppercase tracking-wider text-muted">
-              <span>My Profile</span>
+              <span className="truncate max-w-[150px]">{userEmail || "My Profile"}</span>
               <button
                 type="button"
                 onClick={() => setIsAccountMenuOpen(false)}
@@ -163,10 +198,17 @@ export function Sidebar() {
               >
                 <Shield className="h-4 w-4 text-muted" /> Privacy policy
               </Link>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-ink hover:bg-track/40 transition-colors"
+              >
+                <LogOut className="h-4 w-4 text-muted" /> Sign out
+              </button>
               <Link
                 href="/settings"
                 onClick={() => setIsAccountMenuOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-red-500 hover:bg-red-500/10 transition-colors"
+                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-red-500 hover:bg-red-500/10 transition-colors border-t border-track/60 mt-1"
               >
                 <Trash2 className="h-4 w-4" /> Delete account
               </Link>

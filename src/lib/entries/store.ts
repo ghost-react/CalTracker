@@ -20,7 +20,7 @@ export let currentUserGoals = {
   fat: 65,
   units: "metric" as "metric" | "imperial",
   isUnder18: false,
-  timezone: "Asia/Kolkata", // Default IANA timezone (or user local)
+  timezone: "UTC", // Default UTC; overridden per profile/request
 };
 
 /**
@@ -161,10 +161,10 @@ export function getMealEntriesByDate(
   userId = "user-default",
   timezone?: string
 ): { entries: LoggedMealEntry[]; totals: { kcal: number; protein: number; carbs: number; fat: number } } {
-  const targetTz = timezone || currentUserGoals.timezone || "Asia/Kolkata";
+  // If timezone is specified, convert loggedAt to local date; otherwise match against user's zone or UTC
+  const targetTz = timezone || currentUserGoals.timezone || "UTC";
   const entries = mealEntriesStore.filter((entry) => {
     if (entry.userId !== userId) return false;
-    // Format entry's loggedAt timestamp into local calendar date using IANA timezone
     const entryLocalDate = formatLocalDate(entry.loggedAt, targetTz);
     return entryLocalDate === dateStr;
   });

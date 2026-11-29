@@ -12,10 +12,11 @@ export async function middleware(request: NextRequest) {
     request,
   });
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseUrl =
+    process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // If Supabase credentials are not configured in local environment, allow pass-through
+  // If Supabase credentials are not configured or are placeholder in local environment, allow pass-through
   if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes("placeholder")) {
     return supabaseResponse;
   }
@@ -37,20 +38,48 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // Refresh user session if available
+  // IMPORTANT: Avoid supabase.auth.getSession() which reads unverified local storage.
+  // getUser() validates the JWT token directly with the Supabase Auth server.
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isAuthRoute =
-    request.nextUrl.pathname.startsWith("/login") ||
-    request.nextUrl.pathname.startsWith("/signup");
+  const pathname = request.nextUrl.pathname;
 
-  // If user is logged in and visits login/signup, redirect to home
+  const isAuthRoute =
+    pathname.startsWith("/login") || pathname.startsWith("/signup");
+
+  // Publicly accessible paths without authentication
+  const isPublicRoute =
+    isAuthRoute ||
+    pathname.startsWith("/auth/callback") ||
+    pathname.startsWith("/privacy") ||
+    pathname.startsWith("/terms") ||
+    pathname.startsWith("/about-estimates") ||
+    pathname.startsWith("/offline") ||
+    pathname.startsWith("/api/health") ||
+    pathname.startsWith("/api/auth/verify-invite") ||
+    pathname.startsWith("/api/auth/signout");
+
+  // If user is already authenticated and visits login/signup, redirect to home
   if (user && isAuthRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     return NextResponse.redirect(url);
+  }
+
+  // If user is unauthenticated and tries to access a protected route
+  if (!user && !isPublicRoute) {
+    // If it is an API route, return 401 Unauthorized JSON instead of HTML redirect
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // For pages, redirect to /login with redirectTo query param
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    loginUrl.searchParams.set("redirectTo", pathname);
+    return NextResponse.redirect(loginUrl);
   }
 
   return supabaseResponse;
